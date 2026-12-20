@@ -23,7 +23,7 @@ import check_env  # noqa: E402
 
 FAKE_TOKEN = "github_pat_FAKE0000000000000000000000"
 CLEAN_ENV = {k: v for k, v in os.environ.items()
-             if k not in ("KAGGLE_KERNEL_RUN_TYPE", "COLAB_RELEASE_TAG", "CODESPACES") and not k.startswith("LIGHTNING_")}
+             if k not in ("KAGGLE_KERNEL_RUN_TYPE", "COLAB_RELEASE_TAG", "CODESPACES", "HF_TOKEN", "GH_TOKEN", "GH_REPO") and not k.startswith("LIGHTNING_")}
 
 
 class TestEnv(unittest.TestCase):
