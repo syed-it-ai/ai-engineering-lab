@@ -1,0 +1,56 @@
+{
+  "module": "m0_infra",
+  "name": "matmul_codespaces",
+  "environment": {
+    "platform": "codespaces",
+    "timestamp_utc": "2026-12-20T02:22:14+00:00",
+    "python": "3.11.18",
+    "machine": "x86_64",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "huggingface_hub": "2.8.0",
+      "numpy": "2.4.6"
+    },
+    "gpus": [],
+    "git_commit": "de6b4bb"
+  },
+  "data": {
+    "rows": [
+      {
+        "backend": "cpu_fp32",
+        "n": 256,
+        "seconds": 0.0003810709999925166,
+        "tflops": 0.08805296650928288,
+        "speedup_vs_cpu": 1.0
+      },
+      {
+        "backend": "cpu_fp32",
+        "n": 1024,
+        "seconds": 0.027768857999944885,
+        "tflops": 0.07733424428200332,
+        "speedup_vs_cpu": 1.0
+      },
+      {
+        "backend": "cpu_fp32",
+        "n": 2048,
+        "seconds": 0.23293091300001834,
+        "tflops": 0.07375521334945631,
+        "speedup_vs_cpu": 1.0
+      },
+      {
+        "backend": "cpu_fp32",
+        "n": 4096,
+        "seconds": 1.5603490539999711,
+        "tflops": 0.08808218463661947,
+        "speedup_vs_cpu": 1.0
+      }
+    ],
+    "sizes": [
+      256,
+      1024,
+      2048,
+      4096
+    ]
+  }
+}
