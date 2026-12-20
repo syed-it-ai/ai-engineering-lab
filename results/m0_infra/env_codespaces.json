@@ -3,7 +3,7 @@
   "name": "env_codespaces",
   "environment": {
     "platform": "codespaces",
-    "timestamp_utc": "2026-12-20T02:25:15+00:00",
+    "timestamp_utc": "2026-12-20T02:43:47+00:00",
     "python": "3.11.18",
     "machine": "x86_64",
     "packages": {
@@ -13,7 +13,7 @@
       "numpy": "2.4.6"
     },
     "gpus": [],
-    "git_commit": "4ab9035"
+    "git_commit": "d1f73fd"
   },
   "data": {
     "platform": "codespaces",
@@ -29,10 +29,8 @@
     },
     "internet": true,
     "secrets": {
-      "HF_TOKEN": "missing"
+      "HF_TOKEN": "present"
     },
-    "problems": [
-      "Secret HF_TOKEN not found on codespaces. github.com/settings/codespaces > New secret > HF_TOKEN, give it access to this repository, then restart the codespace so it is injected."
-    ]
+    "problems": []
   }
 }
