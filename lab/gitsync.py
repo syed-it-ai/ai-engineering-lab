@@ -43,15 +43,19 @@ def clone(repo, dest, token, branch="main"):
 
 
 def commit_and_push(repo_dir, paths, message, repo, token, branch="main"):
-    """Commit the given paths and push. Returns False if there was nothing new to commit."""
+    """Commit the given paths, then push. Returns whether a new commit was made.
+
+    The push always runs, even with nothing new to commit, so a commit left
+    behind by an earlier failed push (for example a token without write
+    permission) is sent on the next run instead of silently staying local.
+    """
     repo_dir = Path(repo_dir)
     _run(["git", "config", "user.name", "ai-lab-notebook"], cwd=repo_dir)
     _run(["git", "config", "user.email", "ai-lab-notebook@users.noreply.github.com"], cwd=repo_dir)
     _run(["git", "add", *[str(p) for p in paths]], cwd=repo_dir)
-    status = _run(["git", "status", "--porcelain"], cwd=repo_dir)
-    if not status.strip():
-        return False
-    _run(["git", "commit", "-m", message], cwd=repo_dir)
+    committed = bool(_run(["git", "status", "--porcelain"], cwd=repo_dir).strip())
+    if committed:
+        _run(["git", "commit", "-m", message], cwd=repo_dir)
     _run(["git", "pull", "--rebase", authed_url(repo, token), branch], cwd=repo_dir, token=token)
     _run(["git", "push", authed_url(repo, token), f"HEAD:{branch}"], cwd=repo_dir, token=token)
-    return True
+    return committed

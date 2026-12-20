@@ -117,6 +117,40 @@ class TestGitSync(unittest.TestCase):
             self.assertIn("add results", log)
             self.assertNotIn(FAKE_TOKEN, (work / ".git" / "config").read_text())
 
+    def test_commit_left_by_failed_push_is_sent_next_time(self):
+        """Reproduces the Kaggle 403: commit succeeds, push is rejected, rerun must still push."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            remote, seed, work = d / "remote.git", d / "seed", d / "work"
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+            subprocess.run(["git", "clone", "-q", str(remote), str(seed)], check=True)
+            (seed / "README.md").write_text("seed\n")
+            for c in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "seed"], ["push", "-q", "origin", "HEAD:main"]):
+                subprocess.run(["git", *c], cwd=seed, check=True)
+            real_run, calls = gitsync._run, {"push": 0}
+
+            def run_with_first_push_rejected(cmd, cwd=None, token=None):
+                if cmd[:2] == ["git", "push"]:
+                    calls["push"] += 1
+                    if calls["push"] == 1:
+                        raise RuntimeError("remote: Permission denied (403)")
+                return real_run(cmd, cwd=cwd, token=token)
+
+            with mock.patch.object(gitsync, "authed_url", return_value=str(remote)), \
+                 mock.patch.object(gitsync, "public_url", return_value=str(remote)), \
+                 mock.patch.object(gitsync, "_run", run_with_first_push_rejected):
+                gitsync.clone("me/lab", work, FAKE_TOKEN)
+                (work / "results").mkdir()
+                (work / "results" / "r.json").write_text("{}")
+                with self.assertRaises(RuntimeError):
+                    gitsync.commit_and_push(work, ["results"], "kaggle results", "me/lab", FAKE_TOKEN)
+                # The token's permission is fixed and the cell is rerun: nothing new to commit,
+                # but the commit stranded by the failed push must still reach the remote.
+                self.assertFalse(gitsync.commit_and_push(work, ["results"], "retry", "me/lab", FAKE_TOKEN))
+
+            log = subprocess.run(["git", "log", "--oneline", "main"], cwd=remote, capture_output=True, text=True).stdout
+            self.assertIn("kaggle results", log)
+
     def test_authed_url_shape(self):
         self.assertEqual(gitsync.authed_url("me/lab", "T"), "https://me:T@github.com/me/lab.git")
 
