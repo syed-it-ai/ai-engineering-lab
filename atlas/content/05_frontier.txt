@@ -1,0 +1,210 @@
+## Part 7 · Reasoning, RL and Agents, 2025 to October 2026
+> The frontier moved in three directions at once. Models learned to reason through reinforcement learning on answers a program can check. Interpretability went from studying toy models to tracing a production model's internal steps. And the industry discovered that an agent is a model plus a harness, and that the harness decides whether it works. This part is the most time-sensitive in the atlas: verify anything here before relying on it.
+
+### Reasoning learned through reinforcement learning
+
+@ DeepSeek-R1 | DeepSeek, January 2025 | M4
+P: An open reasoning model whose RL-only version learned to think step by step on its own, rivaling top closed models.
+T: R1-Zero applied GRPO with rule-based rewards and no supervised fine-tuning first. Its AIME 2024 pass@1 rose from 15.6% to 77.9% during training. R1 added a small cold-start fine-tuning stage.
+L: GRPO led to R1, then a wave of open reasoning RL.
+
+@ RLVR: reinforcement learning with verifiable rewards | 2024-2025 | M4
+P: Train with rewards that a program can check, such as a correct math answer or passing unit tests, instead of human ratings.
+T: Binary or graded rule-based rewards remove the reward-model hacking risk in domains that can be checked. A multiple-choice medical question fits exactly: correct answer, one point.
+L: RLHF led to RLVR, then ready-made environments like Medmarks.
+
+@ Emergent self-verification | DeepSeek-R1-Zero, 2025 | M4
+P: Trained with RL alone, models began rechecking their own work and writing longer reasoning, without being told to.
+T: R1-Zero's response length and reflective behaviors grew over training because they raised the chance of a correct, rewarded answer.
+L: RLVR led to emergent reasoning behaviors, then reasoning distillation.
+
+@ Reasoning distillation | 2025-2026 | M3
+P: Teach a small model to reason by training it on a large reasoning model's worked solutions.
+T: Supervised fine-tuning on long chain-of-thought traces from a teacher. DeepSeek released R1-distilled Qwen and Llama models, and 2026 work finds the structure of the reasoning matters more than every step being correct.
+L: Knowledge distillation led to R1 distills, then small on-device reasoners.
+
+@ Thinking budgets and reasoning effort | 2025-2026 | M7
+P: A setting that controls how long a model may think before answering.
+T: Caps on reasoning tokens, such as Gemini's thinkingBudget or a reasoning_effort level. Reasoning tokens usually share the output budget, so a small max_tokens can leave nothing for the answer itself, a real failure this program's own agent build hit.
+L: Test-time compute led to controllable thinking and cost tuning.
+
+@ Verifiers and RL environments | verifiers framework; Medmarks, 2025-2026 | M4
+P: Ready-made task environments that hand out rewards, making RL training on a skill close to plug and play.
+T: An environment packages a dataset plus a reward function. Medmarks implements MedQA, MedMCQA and PubMedQA, among 30 medical benchmarks, as RL environments in the verifiers framework.
+L: OpenAI Gym (2016) led to LLM RL environments, then Medmarks.
+
+@ nanochat | Karpathy, October 2025 | M1
+P: An open codebase of about 8,000 lines that trains a small ChatGPT-style model end to end: tokenizer, pretraining, fine-tuning and reinforcement learning.
+T: Rust BPE tokenizer, a GPT with RoPE and grouped-query attention, Muon plus AdamW, supervised fine-tuning, then GRPO on GSM8K. One --depth setting scales the whole model.
+L: nanoGPT led to nanochat, the base of this program's Module 1.
+
+@ Latent reasoning and looped transformers | 2025-2026 | -
+P: Models that reason by running their own layers repeatedly in a loop, instead of writing out long chains of thought.
+T: Recurrent-depth or looped transformers trade output tokens for internal iterations. LoopFormer (ICLR 2026) conditions the loop depth on a compute budget.
+L: Universal transformers (2018) led to looped models, then latent reasoning.
+
+@ Tiny recursive reasoning models: HRM and TRM | 2025 | -
+P: Very small models that solve hard puzzles by thinking in loops, beating far bigger models on certain reasoning tests.
+T: HRM used about 27M parameters and 1,000 training examples. TRM, around 7M parameters, showed recursion can stand in for scale on ARC-style tasks.
+L: Latent reasoning led to recursive small models and efficiency research.
+
+@ Diffusion language models: LLaDA and Mercury | MDLM, 2024; LLaDA, 2025; Mercury 2, 2026 | -
+P: Language models that write by refining a whole draft at once out of noise, instead of one word after another.
+T: Masked discrete diffusion with bidirectional attention. LLaDA scaled to 8B parameters and handled the "reversal curse" that trips autoregressive models. Inception Labs reports Mercury 2 running 5 to 10 times faster than small frontier models.
+L: DDPM plus masked language modeling led to MDLM, then LLaDA, Mercury and Gemini Diffusion.
+
+@ Hybrid architectures | 2025-2026 | -
+P: Models that mix attention layers with faster linear-time layers to get long context cheaply.
+T: State space or linear-attention blocks interleaved with full attention blocks, a prominent 2026 production trend.
+L: Mamba plus transformers led to hybrids.
+
+@ World models | 2025-2026 | -
+P: Models that learn how an environment behaves, so an agent can imagine outcomes before acting.
+T: Predictive models of state transitions or video used for planning and simulation, a major 2026 direction toward physical and spatial intelligence.
+L: Model-based RL (Dyna, MuZero) led to video world models, then embodied AI.
+
+@ Continual learning | 2025-2026 focus | M3
+P: Letting a model keep learning new things without forgetting what it already knew.
+T: Fights catastrophic forgetting with replay of old data, regularization toward old weights, and modular updates. Fine-tuning for medicine can erode general skills, which is why it matters here.
+L: Catastrophic forgetting (1989) led to continual learning research.
+
+### Seeing inside: interpretability reaches production models
+
+@ Circuit tracing and attribution graphs | Anthropic, March 2025 | M5
+P: A wiring diagram of the steps a model took internally to reach a specific answer, traced through interpretable features.
+T: MLPs are replaced with cross-layer transcoders to build an interpretable stand-in model, then feature-to-feature influence is graphed. Applied to Claude 3.5 Haiku, it gave satisfying insight on about a quarter of prompts tried.
+L: SAEs led to transcoders, then circuit tracing.
+
+@ Open-source circuit tracer | Anthropic Fellows with Decode Research, May 29, 2025 | M5
+P: Anthropic released its tracing tools so anyone can build attribution graphs on open models.
+T: A Python library plus an interactive Neuronpedia frontend. Supports Gemma-2-2B, Llama-3.2-1B and Qwen3-4B, all small enough for free GPUs. Over 7,000 graphs have been generated on Neuronpedia.
+L: Circuit tracing led to open tooling and community replications.
+
+@ Transcoders | 2024-2025 | M5
+P: A cousin of the sparse autoencoder that replaces a layer's computation with readable features, not just its output.
+T: Trained to map an MLP's input to its output through a sparse feature layer. Cross-layer transcoders let one feature write into many later layers.
+L: SAEs led to transcoders, then attribution graphs.
+
+@ Mechanistic interpretability named a 2026 breakthrough | MIT Technology Review, January 2026 | M5
+P: MIT Technology Review listed mechanistic interpretability among its breakthrough technologies of 2026.
+T: Recognition that SAEs, circuit tracing and steering are moving from research toward practical safety tooling.
+L: A decade of circuits research led to mainstream recognition.
+
+@ Faithfulness of reasoning | 2023-2026 | M5
+P: Whether a model's written reasoning actually reflects how it reached its answer.
+T: Studies show chains of thought can be unfaithful to the real computation. Attribution graphs probe what actually happened inside instead of trusting the written explanation.
+L: Chain-of-thought led to faithfulness research, then interpretability checks.
+
+@ NXDirection | NVIDIA, October 2026 | M5
+P: Cut one benchmark's indirect prompt-injection success from 38.1% to 0.1% by editing the internal signals of untrusted text.
+T: Subtracts an instruction-following direction from untrusted tokens in the residual stream. It needs access to hidden states, so it works only on open-weight or self-hosted models.
+L: Activation steering led to NXDirection.
+
+### Agents, harnesses and the agentic stack
+
+@ Claude Code | Anthropic, February 2025 | M7
+P: An agent that works directly in your terminal, reading, editing and running code across an entire project.
+T: An agent loop with file, shell and search tools, permission prompts and project memory files. Part of the 2025 shift to agentic coding.
+L: Codex and Copilot led to agentic coding tools, then harness engineering.
+
+@ OpenAI Agents SDK | OpenAI, March 2025 | M7
+P: OpenAI's open-source framework for building agents with tools, handoffs between agents, and guardrails.
+T: A Python SDK providing the agent loop, tool definitions, multi-agent handoffs and tracing. The successor to the experimental Swarm.
+L: Function calling led to Swarm (2024), then the Agents SDK.
+
+@ Claude Agent SDK | Anthropic, 2025 | M7
+P: The harness behind Claude Code, packaged so developers can build their own agents on it.
+T: Provides the agent loop, tool execution, context management and permission handling that Claude Code itself runs on.
+L: Claude Code led to the Agent SDK, then custom agents.
+
+@ Agent2Agent (A2A) protocol | Google, April 2025 | M7
+P: A standard for agents from different vendors to talk to each other and hand off work.
+T: Agents describe their capabilities in "agent cards" and exchange tasks over HTTP. It complements MCP, which connects an agent to tools rather than to other agents.
+L: MCP led to A2A and multi-agent interoperability.
+
+@ The lethal trifecta | Willison, June 2025 | M7
+P: An agent becomes dangerous when it has access to private data, reads untrusted content, and can send data out, all at the same time.
+T: An injection hidden in untrusted content can steer the agent into leaking private data through its own outbound channel. The reliable fix is removing one of the three legs, not perfecting a filter.
+L: Prompt injection led to the lethal trifecta and agent architecture reviews.
+
+@ Context engineering | 2025 | M7
+P: Deciding exactly what goes into the model's limited input at each step: instructions, retrieved facts, history and tool results.
+T: Ordering, compaction, retrieval, memory files and trimming of tool output, all responses to lost-in-the-middle and finite context budgets.
+L: Prompt engineering plus long context led to context engineering.
+
+@ AGENTS.md and project memory files | 2025 | M7
+P: A plain text file in a project that tells coding agents the rules, commands and conventions to follow.
+T: Loaded into context when a session starts. AGENTS.md spread to tens of thousands of repositories as a convention shared across tools.
+L: The README led to agent memory files, then skills.
+
+@ Agent skills (SKILL.md) | 2025-2026 | M7
+P: Reusable folders of instructions that an agent loads only when a task actually needs them.
+T: YAML frontmatter describing when the skill applies, followed by instructions. By 2026 an open standard read by more than 30 tools, with project-level skills overriding personal ones.
+L: Memory files led to skills, then a cross-tool standard.
+
+@ Harness engineering | Formalized 2026 | M7
+P: An agent equals a model plus a harness. The retries, checkpoints, permissions, sandboxing and recovery around the model decide whether it works in production.
+T: Named and formalized as a discipline in 2026. DeepSeek Harness's open runtime popularized the "Agent = Model + Harness" formula.
+L: Agent frameworks led to harness engineering, then production agents.
+
+@ Loops and graphs | 2025-2026 | M7
+P: A loop makes one step correct by retrying against a real check. A graph decides which steps run at all, and in what order.
+T: A loop's exit condition must be programmatic, such as tests passing, not a judgment that the output looks right. Graph edges are conditional routes. LangGraph implements this explicitly.
+L: ReAct led to orchestrator graphs, then verified loops.
+
+@ Orchestrator-workers and multi-agent systems | 2025-2026 | M7
+P: A lead agent splits a task and hands the pieces to specialist agents, then combines their results.
+T: A planner or router delegates to sub-agents that each see only a narrow context. 2026 research shifts toward coordinating many agents on workflows lasting hours.
+L: Single agents led to orchestrator-workers, then agent swarms.
+
+@ Agent memory and checkpointing | 2025-2026 | M7
+P: Ways for an agent to remember across steps and sessions beyond what fits in its context window.
+T: Scratchpads, summaries, vector memory and files. Checkpoint-and-resume lets a long task recover after a crash instead of starting over.
+L: Context windows led to memory systems, then long-horizon agents.
+
+@ Computer-using agents and vision-language-action models | 2025-2026 | M7
+P: Agents that use any app by looking at the screen and clicking, and robot models that turn vision and language into physical action.
+T: Vision-language-action models ground their outputs in pixel coordinates or motor commands. Benchmarks such as OSWorld measure computer-use skill.
+L: Computer use (2024) led to CUAs, then embodied agents.
+
+@ Agent evaluation | 2026 focus | M8
+P: Measuring not just final answers, but whether an agent plans, calls tools and checks itself correctly along the way.
+T: Research moved from "can we build an agent loop" to evaluating each step. An analysis of H1 2026 papers found mentions of agentic workflows rose from about 4,600 to about 10,500.
+L: Task benchmarks led to agent benchmarks, then step-level evaluation.
+
+@ MCP stateless revision | Specification of July 28, 2026 | M7
+P: MCP's biggest update made every request self-contained, so servers scale like ordinary web services.
+T: Removed the initialize handshake and session IDs. The protocol version travels on every request. Roots, Sampling and Logging were deprecated under SEP-2577.
+L: MCP (2024) led to stateless MCP (2026).
+
+@ Excessive agency and the OWASP LLM Top 10 | OWASP, 2026 edition published August 2026 | M7
+P: The security community's ranked list of the biggest risks in LLM applications. Giving an agent more power than its job needs moved up to third place.
+T: Prompt injection remains first. Excessive agency rose to third because it decides whether a successful injection becomes a real incident. Mitigated with least-privilege tools, per-action limits and approval gates.
+L: The OWASP web Top 10 led to the LLM Top 10 (2023), then the 2026 edition.
+
+### Frontier snapshot, October 2026 (ages fastest of anything here)
+
+@ Frontier model standings | Vals Index, October 2026 | M8
+P: Google's Gemini 4 Argon led an independent benchmark, narrowly ahead of Anthropic's Claude Sonnet 5.5 and Opus 5.5 and OpenAI's GPT-6 Astra.
+T: Argon went generally available October 13, 2026, scoring 68.90% on the Vals Index against 67.04% for Sonnet 5.5, 66.97% for Opus 5.5 and 63.13% for GPT-6 Astra, with a 1-million-token output limit.
+L: The frontier race; this ranking will age within weeks.
+
+@ Scion: agents outgrow Git | Anthropic, October 13, 2026 | M7
+P: AI agents pushed Anthropic's code merges from about 2,500 to over 30,000 a day, so it replaced Git internally with a new system.
+T: Server-side diffs and merges with a 99%+ cache hit rate on about 200 times less infrastructure than git mirroring, built by 7 engineers in 5 months. Not open-sourced.
+L: Agentic coding led to infrastructure strain, then new version control designs.
+
+@ DeepSeek Harness | DeepSeek, August 13, 2026 | M7
+P: An open-source agent runtime that hit 20,000 GitHub stars in about an hour and can run Claude Code and Codex as plugins.
+T: An everything-is-a-plugin design with full trajectory logging. It reached 242,180 stars by October 2, 2026.
+L: Harness engineering led to open agent runtimes.
+
+@ NeMo-DCR | NVIDIA and Aalto University, October 2026 | M4
+P: Cut syncing a trillion-parameter model's weights between training and serving clusters from 87.5 minutes to 150 seconds.
+T: Sends only the weights that changed, about 1% per RL step, as XOR-encoded deltas plus compression, and the result is bit-exact.
+L: Distributed RL training led to delta-compressed weight refits.
+
+@ Reflection Beam | Reflection AI, announced October 5, 2026 | -
+P: A 501B-parameter open-weight mixture-of-experts model with only 23B parameters active per token, though its weights had not shipped a week after announcement.
+T: About a 4.6% activation ratio, aggressive even by current standards. Apache 2.0 weights were promised. No independent benchmarks existed yet.
+L: MoE led to increasingly sparse models.

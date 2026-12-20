@@ -1,0 +1,239 @@
+@ Policy gradient (REINFORCE)
+E: A chatbot writes 4 answers and users like answer 2. REINFORCE raises the probability of the word choices in answer 2 and lowers those in the disliked ones, so similar answers become more likely next time.
+
+@ TD-Gammon
+E: TD-Gammon played itself over a million games and arrived at some opening moves that differed from expert convention; top human players later adopted them.
+
+@ Support vector machine (SVM)
+E: Separating benign from malignant tumors by size and texture, an SVM draws the boundary as far as possible from both groups, so a new borderline case is classified more reliably than by a line that barely scrapes past the data.
+
+@ The kernel trick
+E: High-risk patients sit in a ring around low-risk patients on a 2D plot, so no straight line separates them. A radial kernel lets an SVM draw a circle around the center instead.
+
+@ Ensembles: bagging and boosting
+E: Five radiologists read the same scan independently and take a majority vote. Their individual errors tend to cancel, so the group beats most individuals. Bagging does the same with models.
+
+@ LSTM
+E: Reading "the patient, who had been on warfarin for years, was later given aspirin", an LSTM's gates hold onto "warfarin" across the long clause, so the bleeding-risk connection is not lost.
+
+@ Deep Blue
+E: Deep Blue evaluated around 200 million chess positions per second, yet could not explain its moves or play any other game: raw search power, with no learning involved.
+
+@ Linear and logistic regression
+E: A logistic regression on age and blood pressure outputs "28% chance of a heart event in 10 years". It is fast and simple, and its weights show exactly how much each factor raises the risk.
+
+@ k-nearest neighbors
+E: A new rash photo is classified by finding the 5 most similar labeled photos in a database. If 4 of the 5 are eczema, the prediction is eczema.
+
+@ k-means clustering
+E: Clustering diabetes patients by their lab values can reveal subgroups nobody labeled in advance; a 2018 Swedish study reported five distinct adult diabetes subgroups this way.
+
+@ Principal component analysis (PCA)
+E: Fifty blood test values per patient can often be compressed into 5 principal components that keep most of the variation, producing a 2D plot where sick and healthy groups visibly separate.
+
+@ Naive Bayes
+E: A spam filter sees "free", "winner" and "click here". Each word independently nudges the spam probability up, and the combined estimate flags the email.
+
+@ N-gram language models
+E: A trigram model that has often seen "blood pressure is" followed by "high" predicts "high" next, but it has no idea what blood pressure is and fails on any phrasing it never saw.
+
+@ Statistical machine translation
+E: From millions of sentence pairs, the system learned that "hôpital" usually aligns with "hospital". It translated short chunks well but often scrambled the grammar of longer sentences.
+
+@ Latent semantic analysis
+E: Documents about "renal failure" and "kidney disease" end up close together in LSA space even when they share no words, because they appear alongside similar surrounding terms.
+
+@ Random forest
+E: Predicting hospital readmission from 40 spreadsheet columns, a random forest gives strong accuracy with almost no tuning and ranks which columns mattered most.
+
+@ Gradient boosting and XGBoost
+E: On tabular clinical data such as ages, labs and vitals, XGBoost often beats deep networks, which is why many hospital risk models still run on boosted trees.
+
+@ Neural probabilistic language model
+E: Having learned that "cat" and "dog" have similar vectors, the model sensibly predicts what follows "the dog was" even if it only ever saw "the cat was" in that context.
+
+@ Monte Carlo tree search (MCTS)
+E: Choosing a Go move, MCTS plays out thousands of quick simulated games from each candidate move and picks the one that wins most often in those simulations.
+
+@ Autoencoders and sparse autoencoders
+E: Train an autoencoder only on normal ECG traces. When an abnormal trace arrives, it rebuilds it poorly, and that high reconstruction error flags the anomaly.
+
+@ Deep belief networks
+E: In 2006, pretraining layers one at a time let deep networks on handwritten digits train well where training every layer together from scratch struggled, reviving interest in deep models.
+
+@ The Netflix Prize
+E: If you rated three science fiction films highly, matrix factorization places you near other science fiction fans and recommends what they rated highly, including films you have never heard of.
+
+@ The second AI winter
+E: Companies that bought expert systems in the 1980s found every new product or rule change needed specialists to hand-edit the rules, and many systems were quietly abandoned as too costly to maintain.
+
+@ AlexNet
+E: ImageNet top-5 error fell from about 26% to about 15% in a single year. Within a few years nearly every image system, medical imaging research included, switched to deep CNNs.
+
+@ Dropout
+E: A fracture detector might lean entirely on a bright ruler marking that happens to appear in fracture images. Randomly switching neurons off during training forces it to learn from the bone itself as well.
+
+@ word2vec
+E: Trained on medical abstracts, word2vec places "metformin" near other diabetes drugs, so "find drugs similar to metformin" works without any hand-built drug list.
+
+@ Variational autoencoder (VAE)
+E: Trained on thousands of cell images, a VAE generates new realistic cell images by sampling points in its latent space, and walking between two points morphs one cell type smoothly into another.
+
+@ Deep Q-Network (DQN)
+E: Given only the pixels and score of Breakout, DQN discovered on its own the strategy of tunneling through the side of the wall to bounce the ball behind the bricks.
+
+@ Generative adversarial network (GAN)
+E: A GAN trained on skin lesion photos can produce new synthetic lesion images to enlarge a small training set for a rare condition.
+
+@ Sequence-to-sequence learning
+E: Translating a short sentence works well, but for a 30-word sentence the single bottleneck vector cannot hold everything, and the translation starts dropping details.
+
+@ Attention
+E: Translating "the black cat" into French, when writing "noir" the model places most of its attention on "black", as the diagram shows, instead of relying on one compressed summary of the sentence.
+
+@ GloVe
+E: Co-occurrence counts reveal that "ice" appears often with "solid" and "steam" with "gas", so the difference between their vectors captures a "solid versus gas" direction, learned purely from counts.
+
+@ Subword tokenization (BPE)
+E: The rare drug name "pembrolizumab" never appears whole in the vocabulary, but BPE splits it into familiar pieces, so the model can still read and write it correctly.
+
+@ ResNet
+E: Before ResNet, adding layers to an image classifier often made it worse. With residual connections, going from 34 to 152 layers kept improving accuracy.
+
+@ U-Net
+E: Given a brain MRI, a U-Net outputs a pixel mask outlining the tumor, which radiologists can use to measure its volume and track it over time.
+
+@ YOLO
+E: A YOLO model watching a pharmacy shelf camera boxes every medicine package in a single pass, fast enough to run on live video.
+
+@ Knowledge distillation
+E: A large model that answers medical questions well labels thousands of examples with its full probabilities; a student ten times smaller trained on them keeps much of the accuracy while running on a laptop.
+
+@ Trust region policy optimization (TRPO)
+E: A walking-robot policy improved in small trust-region steps learns steadily, while one hit by a single huge update can suddenly forget how to stand up.
+
+@ Actor-critic and A3C
+E: The critic says "this position is worth 0.7". If the actor's move leads to a position worth 0.9, the move is reinforced by that 0.2 surprise, rather than by the noisy final game score.
+
+@ AlphaGo
+E: Move 37 of game 2 against Lee Sedol looked like a mistake to expert commentators and turned out to be brilliant, showing the system had found strategy humans had not.
+
+@ WaveNet
+E: Given text, a WaveNet-style voice reads hospital announcements in a natural, human-sounding voice instead of the robotic tone of older speech systems.
+
+@ Google Neural Machine Translation
+E: Google reported its neural system reduced translation errors by about 60% on average compared with its previous phrase-based system, in human side-by-side ratings.
+
+@ Transfer learning and fine-tuning
+E: A model pretrained on millions of everyday photos, then fine-tuned on 2,000 dermatology images, typically beats one trained from scratch on those 2,000 images, because edges and textures were already learned.
+
+@ Data augmentation
+E: Slightly rotating and adjusting the brightness of 500 X-rays yields thousands of training variants, teaching the model that a slightly tilted or darker image is still the same anatomy.
+
+@ The transformer
+E: Reading a 2,000-word clinical note, a transformer lets "the medication" in paragraph 5 look directly at "amoxicillin" in paragraph 1 in one step, instead of through hundreds of sequential handoffs.
+
+@ Self-attention: queries, keys and values
+E: In "The doctor told the nurse that she was late", attention from "she" weighs both "doctor" and "nurse". Which one gets more weight is how the model decides who was late.
+
+@ Multi-head attention
+E: One head links "it" to "cat", another tracks the previous word, another watches punctuation. Switch off a single head and you can see which ability breaks, which is Module 2's experiment.
+
+@ Positional encoding
+E: Without position information, "dog bites man" and "man bites dog" look identical to attention. Adding positions lets the model tell who bit whom.
+
+@ Encoder-decoder vs decoder-only
+E: A decoder-only model reading "Patient denies chest" cannot peek ahead at "pain"; it must predict "pain" itself. That forced prediction is exactly what trains it to generate text.
+
+@ Mixture of experts (sparsely gated)
+E: Mixtral holds about 47B parameters but uses about 13B per token, so it answers roughly as fast as a 13B model while drawing on far more stored knowledge.
+
+@ PPO
+E: When tuning a chatbot, one bad update could make it start refusing everything. PPO's clipping limits how far any single update can move the model, so its behavior shifts gradually.
+
+@ Deep RL from human preferences
+E: People who could not describe a good backflip simply picked the better of two video clips about 900 times, and a simulated robot learned to do a backflip from those choices.
+
+@ AlphaZero
+E: Given only the rules of chess, AlphaZero reached superhuman play within a day of self-play and favored long-term sacrifices that surprised grandmasters.
+
+@ ELMo
+E: In "the patient's cell count" versus "the prison cell", ELMo gives "cell" different vectors, so a downstream classifier stops confusing the two meanings.
+
+@ GPT-1
+E: Pretrained on books and then fine-tuned with modest labeled data, GPT-1 beat models designed specifically for tasks such as judging whether one sentence implies another.
+
+@ BERT
+E: Fine-tuned on a few thousand labeled clinical sentences, BERT can tag drug names and doses in new notes, because pretraining already taught it how the language works.
+
+@ Masked vs causal language modeling
+E: Filling "The patient was given [MASK] for pain", a masked model uses the words on both sides. A causal model sees only "The patient was given" and must guess what comes next.
+
+@ GPT-2
+E: Prompted with a made-up news opening about unicorns discovered in the Andes, GPT-2 wrote several coherent paragraphs continuing the story, which was striking in 2019.
+
+@ T5
+E: The same T5 model handles "translate English to German: ...", "summarize: ..." and "is this sentence grammatical: ...", because every task is phrased as text in, text out.
+
+@ Double descent
+E: As you grow a model, test error rises around the size where it can just barely memorize the training set, then falls again as the model grows much larger.
+
+@ Nucleus (top-p) sampling
+E: With p set to 0.9, if "fever" and "cough" together hold 90% of the probability, the model picks only between those two and never samples from the long tail of unlikely words.
+
+@ Scaling laws
+E: A lab trains small models at a few sizes, fits a straight line on a log-log plot, and predicts how good a 10x bigger model will be before spending millions to train it.
+
+@ GPT-3 and in-context learning
+E: Show GPT-3 three examples of "symptom: category" pairs in the prompt and it labels a fourth symptom correctly with no retraining, purely from the pattern it sees.
+
+@ Retrieval-augmented generation (RAG)
+E: Asked about a clinical guideline updated last month, a plain model answers from outdated training data. With RAG it retrieves the new guideline and answers from it, citing the source.
+
+@ Denoising diffusion (DDPM)
+E: Start with pure static and run the learned denoising steps (1,000 in the original DDPM): a face, a landscape or a synthetic medical image emerges, depending on the training data.
+
+@ Vision transformer (ViT)
+E: A ViT cuts a 224×224 pathology image into 196 patches of 16×16 pixels and lets each patch attend to every other, relating a pattern in one corner to tissue across the slide.
+
+@ Contrastive self-supervised learning
+E: Two different crops of the same microscope slide are pulled together in embedding space and crops from different slides pushed apart, so the model learns useful tissue features without any labels.
+
+@ wav2vec 2.0
+E: Pretrained on unlabeled audio, wav2vec 2.0 reached usable speech recognition with just 10 minutes of transcribed speech, opening the door for languages with little labeled data.
+
+@ AlphaFold 2
+E: Instead of months of lab work to determine a protein's shape, a researcher can look up a predicted structure in the public AlphaFold database in seconds.
+
+@ CLIP
+E: Give CLIP a photo plus the captions "a photo of a dog" and "a photo of a cat", and it picks the right one, without ever having been trained as a dog-versus-cat classifier.
+
+@ DALL-E
+E: Type "an armchair in the shape of an avocado" and get an image of exactly that, something unlikely to exist in any training photo.
+
+@ LoRA
+E: Fully fine-tuning a 7B model needs several large GPUs. With LoRA at rank 16, the trainable weights fit on one free T4, and the finished adapter is small enough to share easily.
+
+@ RoPE (rotary position embeddings)
+E: "Aspirin" two words before "taken" gets the same relative rotation whether the phrase sits at position 10 or position 1,000, so the model's learned grammar works anywhere in a long note.
+
+@ Switch Transformer
+E: By sending each token to just one expert, Switch scaled past a trillion parameters while each token's compute stayed close to that of a much smaller dense model.
+
+@ Codex and code models
+E: Write the comment "compute BMI from weight in kg and height in m" and Codex writes the function, with the correct formula: weight divided by height squared.
+
+@ Instruction tuning (FLAN)
+E: After instruction tuning on many tasks, a model given a brand-new instruction like "list the side effects mentioned in this note" follows it, though it never trained on that exact task.
+
+@ Chain-of-thought prompting
+E: On a multi-step dosing calculation, a model answering directly often slips; asked to work step by step (weight, then mg per kg, then total), it gets the right answer far more often.
+
+@ Self-consistency and best-of-N
+E: Sample 10 reasoning paths for one math problem: 7 reach 42 and 3 reach other answers. Taking the majority answer, 42, is more reliable than trusting any single path.
+
+@ Chinchilla scaling
+E: For the same compute, the 70B Chinchilla trained on 1.4 trillion tokens beat the 280B Gopher trained on far fewer, so labs shifted budget from bigger models toward more training data.
+
+@ InstructGPT and RLHF
+E: Before RLHF, asking GPT-3 "explain insulin to a child" might just continue a random web page; after RLHF, it returns a clear, child-level explanation.

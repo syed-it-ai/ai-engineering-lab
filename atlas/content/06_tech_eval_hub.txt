@@ -1,0 +1,374 @@
+## Part 8 · The Enabling Tech: What It Took to Build AI
+> Algorithms were never enough on their own. Neural networks waited decades for chips fast enough, data big enough, and software simple enough to make them practical. This part runs in order from the transistor to free cloud GPUs, the exact infrastructure this program runs on.
+
+@ The transistor | Bardeen, Brattain and Shockley, Bell Labs, 1947 | -
+P: The tiny electronic switch that every computer chip is built from.
+T: The first point-contact transistor replaced bulky vacuum tubes. Billions now fit on a single chip.
+L: Vacuum tubes led to the transistor, then the integrated circuit.
+
+@ The integrated circuit | Kilby, 1958; Noyce, 1959 | -
+P: Putting many transistors onto one piece of silicon.
+T: Kilby built the first working integrated circuit and Noyce made it manufacturable in silicon, leading to the microprocessor.
+L: The transistor led to the IC, then microprocessors and GPUs.
+
+@ Moore's law | Moore, 1965 | -
+P: The observation that the number of transistors on a chip doubled about every two years, making computing steadily cheaper for decades.
+T: Moore's 1965 observation, revised in 1975. Its physical slowdown pushed the industry toward specialized chips like GPUs and AI accelerators.
+L: Moore's law led to specialization, then AI accelerators.
+
+@ The World Wide Web | Berners-Lee, 1989-1991 | M1
+P: The source of the text, images and code that modern AI learns from.
+T: The web turned human knowledge into crawlable, linked text. Web crawls became the raw material of pretraining.
+L: The web led to Common Crawl, then pretraining corpora.
+
+@ The GPU | NVIDIA GeForce 256, 1999 | M0
+P: Chips built to draw video-game graphics turned out to be ideal for AI's huge amounts of parallel math.
+T: Thousands of simple cores performing floating-point operations in parallel, exactly the shape of matrix multiplication.
+L: Graphics hardware led to general-purpose GPU computing, then CUDA.
+
+@ CUDA | NVIDIA, 2007 | M0
+P: NVIDIA's software that let programmers use GPUs for general computing. The foundation of nearly all AI training.
+T: A parallel programming model plus libraries such as cuBLAS and, from 2014, cuDNN for neural network operations.
+L: CUDA led to GPU deep learning, then AlexNet.
+
+@ Common Crawl | 2008 | M1
+P: A free, regularly updated archive of the web that most LLM training datasets are built from.
+T: Petabytes of raw crawl data, filtered and deduplicated into datasets such as C4, RefinedWeb and FineWeb.
+L: Common Crawl led to FineWeb-Edu, which nanochat trains on.
+
+@ GPUs for deep learning | Raina, Madhavan and Ng, 2009 | M0
+P: Showed that GPUs could train deep networks dozens of times faster than ordinary processors.
+T: Applied GPU parallelism to deep belief networks and sparse coding, years before AlexNet made it famous.
+L: CUDA led to GPU-trained networks, then AlexNet.
+
+@ ImageNet | Fei-Fei Li and colleagues, 2009 | M6
+P: A labeled collection of over 14 million images whose yearly competition drove the deep learning breakthrough.
+T: Organized around WordNet categories. The challenge subset had 1,000 classes and about 1.2 million training images, and ran from 2010 to 2017.
+L: ImageNet led to AlexNet (2012).
+
+@ Open-source deep learning frameworks | Theano; TensorFlow, 2015; PyTorch, 2016; JAX, 2018 | M1
+P: Free software libraries that made building and training networks practical for anyone.
+T: Automatic differentiation plus GPU kernels. PyTorch's direct, Python-style approach became dominant in research.
+L: Theano led to TensorFlow and PyTorch, the base of every module here.
+
+@ The TPU | Google, announced 2016 | M0
+P: Google's own chip, designed specifically for neural network math.
+T: Built around systolic arrays for matrix multiplication. It powered AlphaGo and Google's models, and is available in limited free form on Kaggle and Colab.
+L: Specialized silicon led to TPU generations and other AI accelerators.
+
+@ Tensor cores and mixed precision | NVIDIA Volta, 2017 | M1
+P: Special GPU circuits that do matrix math in lower precision much faster, with tricks that keep accuracy intact.
+T: FP16 and BF16 training with loss scaling and full-precision master weights.
+L: Mixed precision led to FP8 training and serving.
+
+@ Hugging Face Hub and the Transformers library | 2018-2019 onward | M0
+P: The central place to share and download open models and datasets, plus a library that loads any of them in a few lines.
+T: Git-based hosting for models, datasets and demo apps (Spaces). The transformers library standardized how models are loaded and run.
+L: Model sharing led to the open-model ecosystem this program relies on.
+
+@ Distributed training | 2018 onward | M1
+P: Splitting one giant training job across hundreds or thousands of chips.
+T: Data parallelism copies the model to every chip. Tensor and pipeline parallelism split the model itself. ZeRO and FSDP shard optimizer state and weights to save memory.
+L: Single-GPU training led to modern frontier-scale runs.
+
+@ Curated open pretraining datasets | The Pile, 2020; FineWeb, 2024 | M1
+P: Open, curated text collections that let researchers outside big labs train language models.
+T: The Pile (EleutherAI) gathered about 800GB of diverse text. Later datasets such as RedPajama and FineWeb added quality filtering and deduplication.
+L: Common Crawl led to The Pile, then FineWeb-Edu.
+
+@ H100 and FP8 | NVIDIA Hopper, 2022 | M0
+P: The GPU generation behind the 2023-2025 LLM boom, adding fast 8-bit math.
+T: Its Transformer Engine supports FP8. By 2026, FP8 is described as the sweet spot for production serving.
+L: Mixed precision led to FP8 as a serving default.
+
+@ llama.cpp, Ollama and local inference | 2023 | M6
+P: Running language models on ordinary laptops and phones, no data center needed.
+T: C/C++ inference with aggressive quantization in the GGUF format. Ollama wraps it into one-command local model use.
+L: Quantization led to local inference and on-device models.
+
+@ Continuous batching | Orca, 2022; vLLM, 2023 | M0
+P: Let a new request join a running GPU batch as soon as a slot frees up, instead of waiting for the whole batch to finish.
+T: In production it lifts GPU utilization from roughly 30-40% to 75-90%. Standard in vLLM and SGLang by 2026.
+L: Static batching led to continuous batching, now a default.
+
+@ Free cloud GPUs | Colab, 2017; Kaggle Notebooks | M0
+P: Free GPU notebooks in a web browser, making hands-on deep learning possible without owning any hardware.
+T: Kaggle provides about 30 GPU-hours a week on "GPU T4 x2": two separate 16 GB T4 cards, not one 32 GB card. The P100 option was retired on September 15, 2026. Sessions cap at 12 hours, and phone verification is required. Colab offers a variable free T4. This is the infrastructure this whole program runs on.
+L: Cloud computing led to free notebook GPUs, the base of Module 0.
+
+@ Power and data-center limits | 2025-2026 | -
+P: Electricity and cooling have become real limits on how fast AI can keep scaling.
+T: Gigawatt-scale data centers and efficiency research respond, and power constraints are flagged as a key 2026 infrastructure issue.
+L: Scaling laws led to physical infrastructure as the new bottleneck.
+
+## Part 9 · How Models Are Evaluated
+> A score is only as honest as the test behind it. This part covers the measures, the benchmarks that defined each era, the ways scores get inflated, and how serious teams evaluate agents. Module 8 builds one harness that scores every model you train, using these exact ideas.
+
+@ Accuracy, precision, recall and F1 | Classical statistics | M8
+P: Accuracy is the share of right answers. Precision asks "when it says yes, is it right?" Recall asks "did it find all the real yeses?"
+T: Precision = TP/(TP+FP), recall = TP/(TP+FN), and F1 is their harmonic mean. Essential when classes are imbalanced, as in medical screening.
+L: Statistics led to classifier evaluation.
+
+@ Confusion matrix | Classical statistics | M8
+P: A table showing exactly which classes get mistaken for which.
+T: Rows are true classes and columns are predicted classes. It exposes systematic errors that a single accuracy number hides.
+L: Classification statistics led to error analysis practice.
+
+@ ROC curve and AUC | Signal detection theory, 1950s | M8
+P: Shows the tradeoff between catching true cases and raising false alarms across every possible threshold.
+T: Plots true positive rate against false positive rate. The area under the curve summarizes how well the model ranks positives above negatives.
+L: Radar signal detection led to ROC analysis in medicine and ML.
+
+@ Calibration | Forecasting, statistics | M8
+P: Whether a model's confidence matches reality. If it says 80%, it should be right about 80% of the time.
+T: Measured with expected calibration error and reliability diagrams. Preference tuning can make a model less calibrated, worth checking after Module 4.
+L: Weather forecasting led to calibration metrics for ML.
+
+@ BLEU and ROUGE | Papineni et al., 2002; Lin, 2004 | M8
+P: Early scores that count how many word sequences overlap between a model's text and a reference text.
+T: BLEU measures n-gram precision for translation. ROUGE is recall-oriented for summarization. Both capture meaning poorly.
+L: Translation evaluation led to modern model-based metrics.
+
+@ GLUE and SuperGLUE | 2018-2019 | M8
+P: Collections of language-understanding tasks that models saturated within a couple of years.
+T: Aggregated classification and inference tasks. How fast they saturated became a recurring pattern for benchmarks.
+L: Single-task benchmarks led to suites, then harder successors.
+
+@ MMLU | Hendrycks et al., 2020 | M8
+P: A 57-subject multiple-choice exam from elementary to professional level, long the headline knowledge benchmark. Its medicine-related subsets are part of this program's evaluation.
+T: About 16,000 questions. Now close to saturated for frontier models, which pushed harder versions such as MMLU-Pro.
+L: GLUE led to MMLU, then MMLU-Pro and GPQA.
+
+@ HumanEval and pass@k | Chen et al., 2021 | M8
+P: A coding benchmark scored by actually running the generated code against unit tests.
+T: pass@k estimates the probability that at least one of k sampled solutions passes all the tests.
+L: Code generation led to SWE-bench and agentic coding evaluation.
+
+@ GSM8K | Cobbe et al., 2021 | M4
+P: About 8,500 grade-school math word problems. It is the reward task in nanochat's reinforcement learning stage.
+T: Exact-match final answers make it a natural verifiable reward.
+L: Math word problems led to RLVR training targets.
+
+@ Medical QA benchmarks: MedQA, MedMCQA, PubMedQA | 2019-2022 | M3 M8
+P: Real medical exam and research questions used to train and test medical models. The data spine of this entire program.
+T: MedQA has USMLE-style questions. MedMCQA has over 194,000 Indian medical entrance-exam questions across 21 subjects. PubMedQA asks yes, no or maybe questions over research abstracts.
+L: Medical exams led to these benchmarks, then the Open Medical LLM Leaderboard and Medmarks.
+
+@ Open Medical LLM Leaderboard | Hugging Face community | M8
+P: A public leaderboard ranking models on nine medical datasets.
+T: Covers MedQA, PubMedQA, MedMCQA and six medicine-related MMLU subsets.
+L: Medical benchmarks led to shared public comparison.
+
+@ Data contamination | Recognized across the LLM era | M3 M8
+P: When test questions leak into training data, scores look great but measure memory, not skill.
+T: Detected through n-gram overlap and hidden canary strings. Some popular medical instruction datasets include MedQA's training questions, so evaluation must use clean held-out splits.
+L: Train-test splits led to contamination audits.
+
+@ Benchmark saturation | Recurring | M8
+P: Once the top models all score near the ceiling, a benchmark stops telling them apart.
+T: Saturation drives harder successors: MMLU to MMLU-Pro, then GPQA and Humanity's Last Exam.
+L: Every benchmark eventually leads to a harder replacement.
+
+@ GPQA and Humanity's Last Exam | Rein et al., 2023; HLE, 2025 | M8
+P: Extremely hard expert-written questions built to stay unsolved as models improve.
+T: GPQA's graduate-level questions resist simple web search. HLE crowdsourced frontier-level questions across many fields.
+L: Saturated benchmarks led to expert-level evaluation.
+
+@ ARC-AGI | Chollet, 2019; ARC-AGI-3, 2026 | M8
+P: Visual puzzles that are easy for people but hard for AI, testing whether a system can learn a new rule from a few examples.
+T: Measures skill-acquisition efficiency rather than stored knowledge. ARC-AGI-3 adds interactive tasks.
+L: Puzzle benchmarks led to tests of learning ability itself.
+
+@ Chatbot Arena | LMSYS, 2023 | M8
+P: Crowdsourced blind head-to-head votes between chatbots, turned into a ranking.
+T: Bradley-Terry or Elo-style ratings over pairwise human preferences. Can be swayed by style and length.
+L: Pairwise preference led to public leaderboards.
+
+@ SWE-bench | Jimenez et al., 2023 | M8
+P: Can an AI fix real bugs from real GitHub repositories?
+T: A submitted patch must pass the repository's own tests. SWE-bench Verified is a human-validated subset and a key agentic-coding benchmark.
+L: HumanEval led to SWE-bench, then agent evaluation.
+
+@ Consistency over repeated trials (pass^k) | tau-bench, 2024 | M8
+P: Working once in k tries is different from working every time. Agents need the second.
+T: pass^k measures how reliably an agent succeeds across repeated runs of the same task.
+L: pass@k led to reliability-focused agent metrics.
+
+@ LLM-as-a-judge | 2023 onward | M8
+P: Using a strong model to grade other models' answers, scaling evaluation beyond what people can review.
+T: Known biases include position, verbosity and favoring its own style. A 2026 survey reported a 28% false-negative rate on correct answers, so judges should be paired with human-verified test sets.
+L: Human evaluation led to model judges, then calibrated hybrid evaluation.
+
+@ Human evaluation and annotator agreement | Long-standing | M8
+P: People still judge quality where no single right answer exists, and measuring whether the judges agree is part of the method.
+T: Statistics such as Cohen's kappa quantify agreement. Low agreement means the task itself is ambiguous.
+L: Annotation science led to modern preference data collection.
+
+@ lm-evaluation-harness | EleutherAI | M8
+P: An open-source tool for running hundreds of benchmarks the same way on any model.
+T: Standardizes prompts, few-shot setup and metrics so scores can be compared fairly. It powers several public leaderboards.
+L: Scattered eval scripts led to a shared standard harness.
+
+@ Golden datasets | Engineering practice | M8
+P: A curated, versioned set of test cases drawn from real failures, which every new version must pass.
+T: Grows from production incidents and prevents regressions. It is the foundation of an evaluation ladder.
+L: Regression testing led to LLM golden sets.
+
+@ Evaluation ladders and CI gates | Engineering practice | M8
+P: Layered tests from cheap automatic checks up to human review, where a failure automatically blocks a release.
+T: Smoke tests, then property assertions, then model judges, then human review. A non-zero exit code is what actually stops a bad merge.
+L: Software CI led to gated model releases.
+
+## Part 10 · The Model Hub: Who Makes What, and Where to Get It
+> A map of the model families you will meet, what each is good for, and where to download them, from the famous hubs to the lesser-known corners. Starting models are deliberately old and small: they train fast on free hardware and break in ways you can actually read.
+
+### Language model families
+
+@ GPT and gpt-oss | OpenAI, 2018 to 2026 | M7
+P: The models behind ChatGPT, from GPT-1 in 2018 to GPT-6 Astra in 2026.
+T: Weights closed since GPT-3, except the open-weight gpt-oss models released in 2025. gpt-oss-120b on Groq's free tier powers much of this program's earlier work.
+L: GPT-1 led to the GPT line and the open gpt-oss models.
+
+@ Claude | Anthropic, 2023 to 2026 | M7
+P: Anthropic's models, known for safety research, long context and agentic coding.
+T: From Claude 3 (2024) to the Claude 5.5 family and Mythos tier (2026). Closed weights, though Anthropic publishes interpretability research and open-sourced its circuit tracer.
+L: Claude 1 led to the 5.5 family.
+
+@ Gemini | Google, December 2023 to 2026 | M7
+P: Google's natively multimodal models, from Gemini 1.0 to Gemini 4 Argon.
+T: gemini-3.5-flash on the free tier powers this program's agents. gemini-2.5-flash retired on October 16, 2026, a reminder to always check current model names.
+L: PaLM led to Gemini, then Gemini 4 Argon.
+
+@ Llama | Meta, 2023 onward | M5
+P: Meta's open-weight family that launched the open-model ecosystem in 2023.
+T: Llama 1 through 3 and successors. Llama-3.2-1B is supported by Anthropic's open circuit tracer.
+L: LLaMA led to a vast ecosystem of fine-tunes.
+
+@ Qwen | Alibaba, 2023 onward | M3 M5
+P: Alibaba's open-weight family. In the first half of 2026 it overtook Llama as the most-used open model family in research papers.
+T: Dense and mixture-of-experts models from under 1B parameters upward. Qwen3-1.7B suits fine-tuning here, and Qwen3-4B is a circuit-tracer target.
+L: Qwen led to wide research adoption.
+
+@ DeepSeek | DeepSeek, 2023 onward | M4
+P: A Chinese lab whose open models showed frontier-level reasoning at far lower reported cost.
+T: Mixture-of-experts with multi-head latent attention. R1 popularized GRPO, and DeepSeek Harness (2026) is its open agent runtime.
+L: DeepSeek-V3 led to R1, then open reasoning RL.
+
+@ Mistral | Mistral AI, 2023 onward | -
+P: A European lab known for efficient open models such as Mistral 7B and Mixtral.
+T: Sliding-window attention and open mixture-of-experts designs.
+L: Mistral 7B led to open MoE adoption.
+
+@ Gemma | Google, 2024 onward | M5
+P: Google's open-weight small models, heavily used in interpretability research.
+T: Gemma Scope released SAEs and transcoders for Gemma 2. Gemma-2-2B is a circuit-tracer target.
+L: Gemini research led to open Gemma models.
+
+@ Phi and SmolLM | Microsoft, 2023 onward; Hugging Face, 2024 onward | M3
+P: Small models trained on high-quality or synthetic data, built to run on modest hardware.
+T: Phi showed data quality shifts the size-quality curve. SmolLM models start from about 135M parameters.
+L: Data curation led to strong small models.
+
+@ GPT-2 and Pythia | OpenAI, 2019; EleutherAI, 2023 | M2
+P: Old, small, thoroughly documented models that remain the lab rats of interpretability.
+T: GPT-2 small (124M) runs on an ordinary CPU in TransformerLens. Pythia released checkpoints from throughout training, so you can study how learning unfolds.
+L: Open small models led to reproducible interpretability research.
+
+@ BERT-family and embedding models | 2018 onward | M7
+P: Encoder models used for classification and search rather than chat.
+T: BERT, RoBERTa and sentence-embedding models such as BGE and E5 power retrieval in RAG systems.
+L: BERT led to embedding models and vector search.
+
+@ Medical models: Med-PaLM, Meditron, Med-LLaMA3 | 2023-2026 | M3
+P: Models adapted to medicine, from closed research systems to open fine-tunes.
+T: Google's Med-PaLM 2 (2023) reached expert-level MedQA scores. Meditron (EPFL) and Med-LLaMA3 (2026) are open. None are cleared for clinical use without regulatory approval.
+L: General LLMs led to domain-adapted medical models.
+
+### Vision, audio, video and multimodal
+
+@ ResNet, ViT and timm | 2015-2020; timm library | M6
+P: Workhorse image classifiers, with timm offering a huge collection of pretrained versions.
+T: ResNet-18 is a fast first vision model. timm (PyTorch Image Models) hosts hundreds of architectures with pretrained weights.
+L: ImageNet-era models led to a standard vision toolkit.
+
+@ CLIP and SigLIP | OpenAI, 2021; Google, 2023 | M6
+P: Models that place images and text in the same space, enabling recognition of things they were never explicitly labeled for.
+T: Contrastive image-text encoders, also used as the "eyes" of multimodal LLMs.
+L: CLIP led to the vision encoders inside multimodal LLMs.
+
+@ Segment Anything (SAM) and MedSAM | Meta, 2023 | M6
+P: Outlines any object in an image from a single click or box. MedSAM adapts it to medical images.
+T: A promptable segmentation model trained on over a billion masks.
+L: U-Net segmentation led to SAM, then medical adaptations.
+
+@ Stable Diffusion and FLUX | Stability AI, 2022; Black Forest Labs, 2024 | M6
+P: Open image generators you can run and fine-tune yourself.
+T: Latent diffusion models. FLUX uses a diffusion transformer design.
+L: Latent diffusion led to open image generation.
+
+@ Whisper as a starting audio model | OpenAI, 2022 | M6
+P: Open speech recognition in sizes from tiny to large. The tiny version is a fast first audio model.
+T: Whisper tiny has about 39M parameters and runs comfortably on free hardware.
+L: wav2vec led to Whisper, a standard speech baseline.
+
+@ VideoMAE | Tong et al., 2022 | M6
+P: A video model that learns by rebuilding clips with most of their content hidden. A small, trainable first video model.
+T: Masked autoencoding with very high masking ratios (around 90%) over spacetime "tubes" on a ViT backbone.
+L: Masked autoencoders led to efficient video pretraining.
+
+@ LLaVA and Qwen-VL | 2023 onward | M6
+P: Open models that can look at an image and talk about it.
+T: A vision encoder projected into a language model's token space, then instruction-tuned on image-text conversations.
+L: CLIP plus LLMs led to open multimodal assistants.
+
+@ LLaDA | Renmin University and Ant Group, 2025 | -
+P: An open diffusion language model you can study as an alternative to next-word prediction.
+T: An 8B masked diffusion model with code released publicly.
+L: Masked diffusion led to open diffusion LLMs.
+
+### Where to get models, popular and hidden
+
+@ Hugging Face Hub | Popular | M0
+P: The main hub for open models, datasets and demo apps.
+T: Hundreds of thousands of models with model cards, plus the place this program stores every model and checkpoint it trains.
+L: The center of the open ecosystem.
+
+@ Ollama library | Popular | M6
+P: One-command download and local running of popular open models.
+T: Curated quantized models wrapped around llama.cpp, the easiest path to local inference.
+L: llama.cpp led to Ollama.
+
+@ Kaggle Models | Popular (formerly TensorFlow Hub) | M0
+P: Google's model repository, sitting right next to Kaggle's free GPUs and datasets.
+T: Hosts Gemma and many other models, loadable directly inside Kaggle notebooks.
+L: TensorFlow Hub moved into Kaggle Models.
+
+@ PyTorch Hub and torchvision | Popular | M6
+P: Pretrained models loadable with one line of PyTorch.
+T: torchvision ships classic vision models such as ResNet. PyTorch Hub collects research models published by their authors.
+L: The PyTorch ecosystem led to one-line model loading.
+
+@ ModelScope | Lesser known outside Asia | -
+P: Alibaba's model hub, where models from Chinese labs, Qwen included, often appear first.
+T: A large hub with its own SDK. Worth checking for releases that reach Hugging Face later or not at all.
+L: A parallel ecosystem to Hugging Face.
+
+@ ONNX Model Zoo | Lesser known | -
+P: Pretrained models in a portable format that runs across frameworks and devices.
+T: Models from timm, torchvision and transformers exported to ONNX, including quantized versions.
+L: Framework lock-in led to the ONNX exchange format.
+
+@ Neuronpedia | Hidden gem | M5
+P: Not a model hub at all, but a public library of the internal features researchers have found inside models, plus Anthropic's attribution-graph explorer.
+T: Hosts SAE features with explanations, terabytes of activation data, and over 7,000 attribution graphs.
+L: SAE research led to Neuronpedia, the companion to Modules 2 and 5.
+
+@ Research lab GitHub repositories | Hidden in plain sight | M0
+P: Many models and tools appear first on a lab's own GitHub, before any hub.
+T: Meta Research, Google Research, EleutherAI, DeepSeek and others publish code and weights there, often with reproduction scripts.
+L: Paper code releases led to reproducible research.
+
+@ Hugging Face and Kaggle datasets | Popular | M3
+P: Where the real training data for this program lives, MedMCQA, MedQA and PubMedQA included.
+T: Versioned datasets loadable in one line with the datasets library, many with official train and test splits.
+L: Shared datasets made reproducible fine-tuning possible.

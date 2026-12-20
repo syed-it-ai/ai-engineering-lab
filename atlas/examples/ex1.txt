@@ -1,0 +1,239 @@
+@ Scalars, vectors, matrices, tensors
+E: A patient's temperature is a scalar (38.5). Their vitals are a vector [38.5, 92, 120, 80]. 100 patients' vitals form a 100×4 matrix. A batch of 32 color skin-lesion photos at 224×224 pixels is a 32×3×224×224 tensor.
+
+@ Dot product
+E: A symptom checker scores "flu" by multiplying each symptom (fever 1, cough 1, rash 0) by how strongly it points to flu (0.9, 0.8, 0.1) and adding: 0.9 + 0.8 + 0 = 1.7. A higher total means a closer match.
+
+@ Matrix multiplication
+E: Scoring 10,000 patients against 50 possible conditions is one matrix multiplication: a 10,000×20 symptom matrix times a 20×50 weight matrix. A GPU does it in milliseconds; looping patient by patient in plain Python takes far longer.
+
+@ Linear transformation
+E: Converting Celsius to Fahrenheit (multiply by 1.8, add 32) is a linear map. Chain two such conversions and you still get one straight-line conversion, which is why a network needs bends between layers to learn anything curved.
+
+@ Norm
+E: If one training batch produces a gradient with a norm of 500 when the usual is about 1, clipping rescales it back to 1, so a single batch of mislabeled records cannot throw the whole model off course.
+
+@ Cosine similarity
+E: Searching a hospital's notes for "heart attack" also surfaces notes saying "myocardial infarction", because their embeddings point the same way and score a high cosine, even though no words match.
+
+@ Eigenvectors and eigenvalues
+E: In a table of patients' heights and weights, the main eigenvector of the covariance points along "overall body size", the direction patients differ most. PCA uses exactly this to compress the two numbers into one.
+
+@ Singular value decomposition (SVD)
+E: Take a 1,000×1,000 image and keep only its top 50 singular values. The image stays recognizable while storing about a tenth of the numbers.
+
+@ Low-rank approximation
+E: Fine-tuning a model for medicine often changes its behavior along a few main directions, such as terminology and answer format, so a rank-16 update can capture much of the change while training under 1% of the weights.
+
+@ High-dimensional geometry
+E: Pick two random directions in a 4,096-dimensional space and the angle between them is almost always within a few degrees of 90°. That is why a model can store "fever", "Python code" and "French" as directions that barely interfere.
+
+@ Derivative
+E: If raising a drug dose from 10 mg to 11 mg lowers blood pressure by 2 points, the derivative there is about −2 points per mg. Training asks the same question of every weight: nudge it, and how does the error change?
+
+@ Partial derivative and gradient
+E: A model with three weights gets the gradient [+0.5, −2.0, +0.1]. Weight 2 has the strongest effect on the error, so it gets the biggest correction; weight 3 barely moves.
+
+@ Chain rule
+E: Dose raises blood level by a factor of 3, and blood level lowers heart rate by a factor of 2. So each unit of dose lowers heart rate by 3 × 2 = 6. Backprop multiplies local effects through every layer exactly this way.
+
+@ Jacobian and Hessian
+E: On a loss surface shaped like a long, narrow valley, the Hessian shows steep curvature across the valley and gentle curvature along it. That mismatch is why one learning rate makes training zigzag, as the gradient descent diagram shows.
+
+@ Automatic differentiation
+E: In PyTorch you write loss.backward() once and get exact gradients for all 124 million weights of GPT-2 small. Before autodiff, researchers derived and coded those formulas by hand for every new architecture.
+
+@ Probability distribution
+E: After "The patient was prescribed", a model might give "ibuprofen" 0.12, "rest" 0.08, "antibiotics" 0.06, and tiny probabilities to thousands of other tokens, all adding up to exactly 1.
+
+@ Conditional probability and Bayes' theorem
+E: A test is 90% sensitive and 90% specific, and the disease affects 1 in 100 people. A positive result still means only about an 8% chance of disease, because false alarms among the 99 healthy people outnumber the true cases.
+
+@ Gaussian (normal) distribution
+E: Adult heights in a population follow a bell curve: most near the average, very few extremely short or tall. A diffusion model's noise is drawn from exactly this shape, centered on zero.
+
+@ Expectation and variance
+E: Two treatments both average a 10-point improvement, but one ranges from 8 to 12 and the other from −20 to +40. Same expectation, very different variance. In reinforcement learning, high-variance rewards make training just as unpredictable.
+
+@ Maximum likelihood estimation (MLE)
+E: Flip a coin 100 times and see 70 heads: the maximum likelihood estimate of its heads probability is 0.70. LLM pretraining does the same thing, choosing the weights that make the observed text most probable.
+
+@ Sampling
+E: Ask a model "a common fever reducer is" five times and it may answer "paracetamol" three times and "ibuprofen" twice, because each answer is a random draw from its probability distribution.
+
+@ Markov chain
+E: Model weather as a Markov chain: if today is rainy, there is a 60% chance tomorrow is rainy, whatever last week looked like. An n-gram model treats the next word the same way, looking only at the last few words.
+
+@ Monte Carlo methods
+E: To estimate how often a treatment works under uncertain dosing, simulate 10,000 virtual patients with random variations and count the successes. If 7,300 respond, the estimate is 73%.
+
+@ Bias-variance tradeoff
+E: Predicting length of hospital stay from age alone underfits (high bias). A model that memorizes every patient's ID overfits (high variance). The useful model uses diagnosis, age and severity, and sits between them.
+
+@ Overfitting and generalization
+E: A model scores 99% on its training X-rays but 70% on X-rays from another hospital, because it learned the first hospital's scanner markings instead of the disease. That gap is the signature of overfitting.
+
+@ Train, validation and test splits
+E: Train on 80% of MedMCQA, tune settings on 10%, and report accuracy only on the final 10%. If you tweak settings after peeking at that final 10%, your reported score is no longer honest.
+
+@ Entropy
+E: A model torn evenly between 4 diagnoses has 2 bits of entropy; one that is 99% sure of a single diagnosis has nearly 0. Watching entropy flags cases where the model is unsure and a person should check.
+
+@ Cross-entropy loss
+E: If the correct next word is "insulin" and the model gave it probability 0.5, the loss is 0.69. At 0.05, the loss is 3.0. Training pushes every such probability upward.
+
+@ KL divergence
+E: During RLHF, if a model starts answering every medical question with "consult a doctor" just to please the reward, its outputs drift far from the original model, the KL penalty grows, and training pulls it back.
+
+@ Perplexity
+E: A perplexity of 20 means the model is, on average, as uncertain as choosing among 20 equally likely words. After fine-tuning on clinical notes, its perplexity on new clinical notes should drop noticeably.
+
+@ Mutual information
+E: Knowing a patient's HbA1c level tells you a lot about whether they have diabetes (high mutual information). Knowing their shoe size tells you almost nothing (near zero).
+
+@ Bits per byte (BPB)
+E: One model splits "acetaminophen" into 2 tokens and another into 5, so their per-token losses cannot be compared fairly. Measuring loss per byte of raw text puts both on the same scale.
+
+@ Loss function
+E: If the loss counts every mistake equally, a model can ignore a rare disease and still score well overall. Weighting the loss so that missing the rare disease costs more makes the model learn to catch it.
+
+@ Gradient descent
+E: A model predicting blood sugar from diet starts with a large average error. Each gradient step nudges every weight slightly, and over thousands of steps the error falls steadily toward its minimum.
+
+@ Stochastic gradient descent and mini-batches
+E: Instead of computing the gradient over all 194,000 MedMCQA questions per step, take a random batch of 32. Each step is about 6,000 times cheaper, and thousands of noisy small steps beat a few perfect ones.
+
+@ Learning rate and schedules
+E: Fine-tuning at a learning rate of 2e-4 can steadily improve medical accuracy, while 2e-2 makes the loss explode within the first hundred steps, and 2e-7 barely moves the model at all.
+
+@ Momentum
+E: When the loss surface is a long, gently sloping valley, momentum builds up speed along it, like a ball rolling downhill, reaching the bottom in far fewer steps than plain gradient descent.
+
+@ Adam and AdamW
+E: Rare medical words show up in few batches, so their embeddings get few, small gradients. Adam gives them relatively larger steps so they still learn, where plain SGD would leave them nearly untrained.
+
+@ Muon optimizer
+E: In fast training recipes such as nanochat's, using Muon for the weight matrices reaches the same loss in fewer steps than AdamW alone, which on rented GPUs directly means less time and money.
+
+@ Regularization and weight decay
+E: Without weight decay, a model may lean heavily on one quirky feature, such as which hospital a scan came from. Penalizing large weights pushes it to spread its reliance across genuine clinical signs.
+
+@ Convex vs non-convex optimization
+E: Fitting a logistic regression for readmission risk lands on the same best answer from any starting point. Training a neural network from two random seeds gives two different networks that work about equally well.
+
+@ Gradient clipping
+E: One batch contains a corrupted record with a blood pressure of 99,999. Without clipping, its giant gradient can wreck days of training in one step; with clipping, it becomes just a slightly larger-than-normal step.
+
+@ Lagrange multipliers and constraints
+E: Maximize a screening model's accuracy subject to "the false negative rate must stay below 2%". The multiplier acts like a price on breaking that limit, and the optimizer trades accuracy against it.
+
+@ Activation functions: sigmoid, tanh, ReLU, GELU, SwiGLU
+E: Remove all activations from a 10-layer network and it can only draw straight boundaries, so it cannot learn "high risk if very young or very old, low risk in between". Add ReLU and it bends the boundary around both ends.
+
+@ Softmax
+E: Scores of 4, 2, 1 and −1 for pneumonia, bronchitis, a cold and an allergy become probabilities of about 0.84, 0.11, 0.04 and 0.01, which an app can display as confidence levels.
+
+@ Logits
+E: Applying the logit lens to "The capital of France is" shows "Paris" already rising to the top partway through the layers, revealing roughly where in the network the answer forms.
+
+@ Temperature
+E: At temperature 0.2, a model asked for a first-line treatment gives nearly the same answer every time; at 1.5 it may wander into unusual or wrong options. Its knowledge did not change, only how it picks words.
+
+@ Normalization layers: BatchNorm, LayerNorm, RMSNorm
+E: Without normalization, signals in a 48-layer model can grow layer after layer until the numbers overflow and training produces NaN errors. RMSNorm rescales each layer's signal, so the deep model trains stably.
+
+@ Residual connection
+E: Before skip connections, a plain 56-layer network trained worse than a 20-layer one. With residual connections, ResNet trained 152 layers and beat shallower models, because each layer only had to learn a small correction.
+
+@ Embeddings
+E: In a good medical embedding space, "paracetamol" sits right next to "acetaminophen", the same drug under two names, so searching for either finds documents that mention the other.
+
+@ The artificial neuron
+E: A neuron for "flag this patient": fever (weight 2), high heart rate (weight 1.5), age over 70 (weight 1), threshold 3. Fever plus age totals 3, so it fires; high heart rate alone totals 1.5, so it does not.
+
+@ Information theory
+E: A "no change" message from a ward that is stable 99% of the time carries almost no information; an alarm that fires once a year carries a lot. Good compression and good language models both exploit this.
+
+@ Hebbian learning
+E: If a learner keeps seeing "chest pain" followed by "ECG", the link between them strengthens, until "chest pain" alone starts bringing "ECG" to mind.
+
+@ The Turing test
+E: A chatbot may convince someone it is human in a short conversation, yet still confidently invent a drug interaction. Passing as human and being reliable are two different things.
+
+@ Dynamic programming and the Bellman equation
+E: Planning a treatment path: the value of today's choice is its immediate benefit plus the best value reachable afterward. Solving that backward from the end finds the best plan without trying every possible sequence.
+
+@ The Dartmouth workshop and the name "AI"
+E: The 1956 proposal expected a significant advance from one summer of work by a small group. It took decades. That gap between promise and delivery became the template for many later AI hype cycles.
+
+@ Symbolic AI (GOFAI)
+E: A rule says "if fever and stiff neck, suspect meningitis". The reasoning is perfectly explainable, but the system fails the moment a patient presents in a way no rule anticipated.
+
+@ The perceptron
+E: Feed a perceptron labeled examples of tumors by size and edge irregularity. Each time it misclassifies one, it nudges its weights, until a straight line separates suspicious from non-suspicious cases.
+
+@ LISP
+E: A program can read the rule (if (fever patient) (test patient)) as data and rewrite it into a new rule. In LISP that is natural, because code and data share the same list form.
+
+@ The term "machine learning"
+E: Samuel did not program a better checkers strategy; he had the program play itself over and over and improve its own evaluation. It eventually beat Samuel himself.
+
+@ ELIZA
+E: Type "I feel anxious about my results" and ELIZA replies "Why do you feel anxious about your results?" It understood nothing, yet some users confided in it as if it did.
+
+@ Hidden Markov models
+E: A speech system hears audio frames, the visible part, and infers the hidden sequence of words. Given sounds most consistent with "doctor", it outputs "doctor" rather than "doctrine".
+
+@ Search algorithms and A*
+E: A hospital delivery robot finds the shortest route from pharmacy to ward 7 by always expanding the path with the best "distance so far plus straight-line distance remaining" first.
+
+@ Perceptrons and the XOR problem
+E: A hallway light with a switch at each end is on when exactly one switch is up. No single straight line separates "on" from "off" cases, so one perceptron cannot learn it; adding a hidden layer can.
+
+@ Reverse-mode differentiation and early backprop
+E: For a network with one million weights and one loss, reverse mode gets all one million gradients in a single backward pass. Nudging each weight separately would take a million extra runs.
+
+@ Expert systems and MYCIN
+E: Given a patient's lab findings, MYCIN chained if-then rules to name the likely bacteria with a confidence score, suggest antibiotics, and explain which rules led there.
+
+@ Knowledge representation
+E: A knowledge graph stores facts like (metformin, treats, type 2 diabetes) and (metformin, avoided in, severe kidney disease). An assistant answers "can this patient take metformin?" by following the links.
+
+@ The first AI winter
+E: When a technology promises full automation, demos impress, and real-world deployment keeps slipping, funding tends to dry up. The 1970s winter followed exactly this pattern.
+
+@ Neocognitron
+E: Shown the digit "7" shifted into a corner, the neocognitron still recognized it, because early layers detected local strokes anywhere and later layers combined them.
+
+@ Hopfield network
+E: Store three wristband barcode patterns, then show the network a smudged barcode. It settles into the closest stored pattern, recovering the full barcode from a damaged copy.
+
+@ Boltzmann machine
+E: Trained on thousands of handwritten digits, a Boltzmann machine can produce new digit-like images by sampling from the distribution of digits it learned.
+
+@ Backpropagation
+E: A network wrongly says "no pneumonia" on a positive X-ray. Backprop traces that error back through every layer and tells each of millions of weights how much it contributed, so one update improves all of them.
+
+@ Multilayer perceptron (MLP)
+E: An MLP given 20 lab values can learn that risk rises with low sodium only when age is also high, an interaction a single linear formula cannot represent.
+
+@ Decision trees
+E: An illustrative triage tree asks "oxygen saturation below 92%?" then "breathing rate above 30?" and ends at "urgent" or "routine". A nurse can read and audit every path the model takes.
+
+@ Recurrent neural network (RNN)
+E: Reading a patient's daily temperatures one at a time, an RNN carries a running summary forward, so it can flag a slow upward trend that no single reading would reveal.
+
+@ Temporal difference learning
+E: Predicting whether a patient will recover, you don't wait weeks for the outcome; you update today's estimate from tomorrow's. If tomorrow looks much worse than expected, today's estimate drops immediately.
+
+@ Convolutional neural network (CNN)
+E: A CNN learns one "nodule detector" filter and slides it across the entire chest X-ray, catching a nodule in the upper left or lower right without needing a separate detector for each location.
+
+@ Universal approximation theorem
+E: In principle, one hidden layer could learn any dose-response curve, however wiggly. In practice it might need an impractically huge layer, which is why deeper networks are used instead.
+
+@ Q-learning
+E: In a simulated ICU, an agent learns that "increase oxygen" in the state "low saturation" usually leads to reward. Its Q value for that pair rises, so it chooses that action more often next time.
+
+@ Vanishing and exploding gradients
+E: An RNN reading a 500-word discharge summary fails to connect "allergic to penicillin" in sentence 2 with a treatment question at the end, because the learning signal shrinks to nearly zero over hundreds of steps.

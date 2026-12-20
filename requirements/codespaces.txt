@@ -1,0 +1,8 @@
+# Codespaces is CPU-only: PyTorch is installed separately from the CPU wheel index
+# by .devcontainer/devcontainer.json, which avoids gigabytes of unused CUDA libraries.
+numpy
+matplotlib
+huggingface_hub
+transformers
+ipykernel
+reportlab

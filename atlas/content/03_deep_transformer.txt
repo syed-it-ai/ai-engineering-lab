@@ -1,0 +1,270 @@
+## Part 4 · The Deep Learning Revolution, 2012-2016
+> In 2012 three things finally met: big labeled datasets, cheap GPU computing, and old ideas like backprop and convolution. Deep networks suddenly crushed decades of hand-engineered methods in vision, then speech, then translation and games. Attention appeared in this era too, almost as a side fix, and it changed everything that came after.
+
+@ AlexNet | Krizhevsky, Sutskever and Hinton, 2012 | M6
+P: A deep CNN trained on GPUs crushed the ImageNet competition, and the deep learning era began.
+T: Eight layers with ReLU, dropout and data augmentation, trained on two consumer GPUs. It cut top-5 error to about 15%, against roughly 26% for the next best entry.
+L: LeNet plus ImageNet plus GPUs led to AlexNet, then deep learning everywhere.
+
+@ Dropout | Hinton et al., 2012 | M3
+P: During training, randomly switch neurons off so the network cannot depend on any single one.
+T: Zero each activation with probability p and rescale the rest. It acts like training an ensemble of subnetworks and reduces overfitting.
+L: Ensembles led to dropout, a standard regularizer that LLMs now use sparingly.
+
+@ word2vec | Mikolov et al., 2013 | M2
+P: Learned word vectors so well that "king minus man plus woman" lands near "queen".
+T: Skip-gram and CBOW objectives with negative sampling trained shallow networks on billions of words. Meaning and grammar showed up as consistent directions in the vector space.
+L: Bengio (2003) led to word2vec, then contextual embeddings in ELMo and BERT.
+
+@ Variational autoencoder (VAE) | Kingma and Welling, 2013 | M6
+P: An autoencoder that learns a smooth space of codes you can sample from to create new data.
+T: Maximizes the evidence lower bound, reconstruction quality minus KL divergence to a Gaussian prior, using the reparameterization trick so gradients can flow through sampling.
+L: Autoencoders plus variational inference led to VAEs, then latent diffusion's encoder.
+
+@ Deep Q-Network (DQN) | DeepMind, 2013; Nature paper, 2015 | M4
+P: One network learned to play dozens of Atari games from raw pixels and the score alone.
+T: Q-learning with a CNN, plus experience replay and a separate target network to keep training stable.
+L: Q-learning led to DQN, then the deep reinforcement learning boom.
+
+@ Generative adversarial network (GAN) | Goodfellow et al., 2014 | M6
+P: Two networks compete. One forges images, the other tries to catch the fakes, and both keep improving.
+T: A minimax game between generator and discriminator. It produced sharp images but trained unstably, and diffusion models later largely replaced it.
+L: GANs led to StyleGAN, then were superseded by diffusion.
+
+@ Sequence-to-sequence learning | Sutskever, Vinyals and Le, 2014 | -
+P: One network reads a sentence, a second network writes out its translation.
+T: An encoder LSTM compresses the input into a single vector that a decoder LSTM unrolls. That single-vector bottleneck is exactly the problem attention was invented to fix.
+L: LSTMs led to seq2seq, then attention, then the transformer.
+
+@ Attention | Bahdanau, Cho and Bengio, 2014 | M2
+P: Instead of squeezing a whole sentence into one vector, let the writer look back at whichever input words matter most each time it produces a word.
+T: A learned alignment scores every encoder state, softmax turns the scores into weights, and the weighted sum feeds the decoder.
+L: The seq2seq bottleneck led to attention, then self-attention in the transformer.
+
+@ GloVe | Pennington, Socher and Manning, 2014 | -
+P: Word vectors built from global counts of how often words appear near each other.
+T: Factorizes a log co-occurrence matrix with a weighted least-squares objective.
+L: LSA and word2vec led to GloVe, then contextual embeddings.
+
+@ Subword tokenization (BPE) | Gage, 1994; Sennrich et al., 2015 | M1
+P: Break rare words into common pieces, so a model never meets a word it cannot spell.
+T: Byte-pair encoding repeatedly merges the most frequent adjacent pair of symbols to build a vocabulary. GPT models use a byte-level version, and nanochat trains its own BPE tokenizer in Rust.
+L: Compression (1994) led to BPE for translation (2015), then GPT-2's byte-level BPE.
+
+@ ResNet | He et al., 2015 | M6
+P: Shortcut connections let networks go over a hundred layers deep without training breaking down.
+T: Residual blocks y = x + F(x) won ImageNet 2015 with 152 layers. The same residual idea sits inside every transformer.
+L: Highway networks led to ResNet, then the transformer's residual stream.
+
+@ U-Net | Ronneberger, Fischer and Brox, 2015 | M6
+P: A U-shaped network that outlines exactly which pixels belong to an organ or tumor. It was born in biomedical imaging.
+T: An encoder-decoder CNN with skip connections between matching resolutions. It later became the denoising engine inside diffusion models.
+L: CNNs led to U-Net for medical segmentation, then Stable Diffusion's denoiser.
+
+@ YOLO | Redmon et al., 2015 | M6
+P: Finds every object in an image in a single fast pass.
+T: Treats detection as regression over a grid of boxes and class probabilities.
+L: The R-CNN family led to YOLO and real-time detection.
+
+@ Knowledge distillation | Hinton, Vinyals and Dean, 2015 | M3
+P: Train a small student model to copy a big teacher's full probability outputs, not just its final answers.
+T: The student minimizes cross-entropy against the teacher's softened distribution (softmax with temperature), absorbing what the teacher considers near-miss answers.
+L: Model compression (2006) led to distillation, then distilled small LLMs and reasoning distillation.
+
+@ Trust region policy optimization (TRPO) | Schulman et al., 2015 | M4
+P: Improve a policy only within a safe distance, so a single update cannot wreck it.
+T: Constrains each update by the KL divergence between the old and new policy. PPO later approximated this much more cheaply.
+L: Policy gradients led to TRPO, then PPO.
+
+@ Actor-critic and A3C | Mnih et al., 2016 | M4
+P: One network picks actions while a second network judges how good they were, which speeds up learning.
+T: The critic's value estimate serves as a baseline that reduces the variance of policy gradients. A3C ran many actors in parallel.
+L: REINFORCE plus TD learning led to actor-critic, then PPO.
+
+@ AlphaGo | DeepMind, 2016 | M4
+P: Beat Go champion Lee Sedol 4 games to 1, a decade earlier than many experts expected.
+T: Policy and value networks trained first on human games, then improved by self-play reinforcement learning, combined with Monte Carlo tree search.
+L: TD-Gammon, MCTS and deep nets led to AlphaGo, then AlphaZero.
+
+@ WaveNet | DeepMind, 2016 | M6
+P: Produced strikingly natural speech by predicting the audio waveform one sample at a time.
+T: Dilated causal convolutions over raw audio, generated autoregressively.
+L: CNNs led to WaveNet, then neural text-to-speech.
+
+@ Google Neural Machine Translation | Google, 2016 | -
+P: Google switched Translate to neural networks, and quality jumped visibly overnight.
+T: A deep LSTM sequence-to-sequence model with attention and wordpiece tokenization.
+L: Seq2seq with attention led to GNMT, then the transformer (2017).
+
+@ Transfer learning and fine-tuning | ImageNet era, 2014 onward | M3
+P: Start from a model already trained on a big general task, then adapt it to your specific task with far less data.
+T: Reuse pretrained weights and continue training on the target data, either fully or only in some layers. ImageNet-pretrained CNNs made this standard practice.
+L: ImageNet pretraining led to BERT fine-tuning, then LoRA on LLMs.
+
+@ Data augmentation | LeNet era onward | M6
+P: Create extra training examples by flipping, cropping or tweaking the ones you already have.
+T: Encodes invariances the model should learn. Later extended into full synthetic data generation for LLMs.
+L: Augmentation led from LeNet and AlexNet to synthetic data for LLMs.
+
+## Part 5 · The Transformer Era, 2017-2021
+> One 2017 paper replaced step-by-step recurrence with attention everywhere, and almost every model since is a transformer. Then came the discovery that drives the whole industry: scale the model, the data and the compute, and capability rises predictably. Pretraining, fine-tuning, retrieval, diffusion and the low-rank tricks you will use in your own builds all start here.
+
+@ The transformer | Vaswani et al., 2017 | M1
+P: An architecture that reads all the words at once and lets every word look at every other word. Nearly all modern AI is built on it.
+T: Stacks of multi-head self-attention and MLP blocks with residual connections and normalization, fully parallel across the sequence during training. The paper was titled "Attention Is All You Need".
+L: Bahdanau attention led to the transformer, then GPT, BERT, ViT and everything since.
+
+@ Self-attention: queries, keys and values | Vaswani et al., 2017 | M2
+P: Each word asks a question (query), every word offers a label (key) and content (value), and each word gathers the content whose labels best match its question.
+T: Attention(Q,K,V) = softmax(QK<super>T</super>/√d<sub>k</sub>)V. Dividing by √d<sub>k</sub> keeps the softmax from saturating as dimensions grow.
+L: Bahdanau attention led to scaled dot-product attention, then FlashAttention.
+
+@ Multi-head attention | Vaswani et al., 2017 | M2
+P: Run several attention patterns side by side, so different heads can track different relationships, like grammar or who "she" refers to.
+T: Q, K and V are projected into h subspaces, attended separately, then concatenated and projected back. Individual heads can be isolated and switched off to see what breaks.
+L: The transformer led to induction heads (2022) and head-ablation studies.
+
+@ Positional encoding | Vaswani et al., 2017 | M1
+P: Because attention sees all words at once, position has to be added in, or word order would not matter.
+T: The original paper added sinusoidal encodings to embeddings. Later came learned positions, then RoPE and ALiBi for better handling of long inputs.
+L: Sinusoidal encodings led to RoPE (2021) and long-context extensions.
+
+@ Encoder-decoder vs decoder-only | 2017-2018 | M1
+P: Some transformers read and then write, like a translator. GPT-style models only write, predicting the next token from everything before it.
+T: Decoder-only models use a causal mask so each position attends only to earlier positions. This simple design scaled best and now dominates general LLMs.
+L: The original encoder-decoder led to decoder-only GPT, then nearly every modern LLM.
+
+@ Mixture of experts (sparsely gated) | Jacobs et al., 1991; Shazeer et al., 2017 | M1
+P: Many specialist sub-networks, with a router sending each token to just a few, so the model is huge but each step stays cheap.
+T: A gating network picks the top-k experts per token, so total parameters grow without a matching growth in compute. Load-balancing losses keep every expert in use.
+L: Shazeer (2017) led to the Switch Transformer, then Mixtral, DeepSeek-V3 and other MoE models.
+
+@ PPO | Schulman et al., 2017 | M4
+P: A stable, simple way to improve a policy in small, safe steps. It became the workhorse of RLHF.
+T: Clipped objective min(ρA, clip(ρ, 1−ε, 1+ε)A), where ρ is the ratio of new to old action probability and A is the advantage.
+L: TRPO led to PPO, then InstructGPT's RLHF, then GRPO.
+
+@ Deep RL from human preferences | Christiano et al., 2017 | M4
+P: Teach an agent what people want by showing them pairs of behaviors and asking which one is better.
+T: Fit a reward model to pairwise human comparisons, then optimize a policy against that reward. The direct ancestor of RLHF for LLMs.
+L: Preference learning led to Christiano (2017), then InstructGPT (2022).
+
+@ AlphaZero | DeepMind, 2017 | M4
+P: Mastered chess, shogi and Go from the rules alone, with no human games at all.
+T: A single network for policy and value, trained entirely by self-play reinforcement learning with MCTS.
+L: AlphaGo led to AlphaZero, then MuZero (2019), which learned the rules too.
+
+@ ELMo | Peters et al., 2018 | -
+P: Word vectors that change with context, so "bank" beside a river differs from "bank" holding money.
+T: Representations taken from a deep bidirectional LSTM language model.
+L: word2vec led to ELMo, then BERT.
+
+@ GPT-1 | OpenAI, 2018 | M1
+P: Showed that a transformer first trained to predict the next word on lots of text, then lightly fine-tuned, beats models built for each task.
+T: A 117M-parameter decoder-only transformer, generative pretraining plus supervised fine-tuning.
+L: Transformer plus language-model pretraining led to GPT-1, then GPT-2.
+
+@ BERT | Google, 2018 | M2
+P: Learned language by filling in blanked-out words using context from both sides, then topped nearly every language-understanding benchmark.
+T: An encoder-only transformer pretrained with masked language modeling, then fine-tuned per task.
+L: ELMo plus the transformer led to BERT, then embedding models for search.
+
+@ Masked vs causal language modeling | 2018 | M1
+P: Masked models fill in blanks anywhere in a sentence. Causal models only predict what comes next.
+T: Masked modeling sees context on both sides and suits understanding tasks. Causal modeling suits generation. Diffusion language models revive masking for generation.
+L: BERT versus GPT led to decoder-only dominance, then masked diffusion LLMs (2025).
+
+@ GPT-2 | OpenAI, 2019 | M1 M2
+P: A 1.5B-parameter model whose fluent text was initially held back over misuse worries. It showed one model could do many tasks with no task-specific training.
+T: A scaled decoder-only transformer trained on WebText with byte-level BPE. Its 124M-parameter version is a standard model for interpretability and the benchmark nanochat aims to beat.
+L: GPT-1 led to GPT-2, then GPT-3.
+
+@ T5 | Google, 2019 | -
+P: Treat every language task the same way: text goes in, text comes out.
+T: An encoder-decoder transformer pretrained by reconstructing corrupted spans of the C4 web corpus, unifying many tasks under one format.
+L: BERT plus seq2seq led to T5, then instruction tuning (FLAN).
+
+@ Double descent | Belkin et al., 2019 | -
+P: As models grow past the point where they fit their training data perfectly, test error can get worse and then improve again.
+T: Overparameterized models enter a second descent in test error, challenging the classical bias-variance picture.
+L: Bias-variance theory led to double descent, then scaling-law thinking.
+
+@ Nucleus (top-p) sampling | Holtzman et al., 2019 | -
+P: Pick only from the smallest set of words that together hold most of the probability, avoiding both repetition and nonsense.
+T: Truncate the distribution to the top tokens whose cumulative probability reaches p, renormalize, then sample.
+L: Greedy and beam search led to top-k, then top-p sampling.
+
+@ Scaling laws | Kaplan et al., 2020 | M1
+P: Loss falls smoothly and predictably as you add parameters, data and compute, so labs could forecast a bigger model's quality before training it.
+T: Power laws of the form L(N) ∝ N<super>−α</super>, holding across many orders of magnitude of model size, data and compute.
+L: Empirical trends led to Kaplan (2020), Chinchilla (2022), then test-time scaling (2024).
+
+@ GPT-3 and in-context learning | OpenAI, 2020 | M2
+P: A 175B-parameter model that could do a new task just from a few examples written into the prompt, with no retraining.
+T: In-context (few-shot) learning emerged at scale without any gradient updates. Interpretability later traced part of it to induction heads.
+L: GPT-2 plus scaling laws led to GPT-3, then InstructGPT and ChatGPT.
+
+@ Retrieval-augmented generation (RAG) | Lewis et al., 2020 | M7
+P: Before answering, look up relevant documents and hand them to the model, so answers rest on real sources.
+T: A retriever fetches passages by embedding similarity and the generator conditions on them. It reduces hallucination and keeps knowledge updatable without retraining.
+L: Open-domain question answering led to RAG, then hybrid search, rerankers and agentic search.
+
+@ Denoising diffusion (DDPM) | Sohl-Dickstein et al., 2015; Ho et al., 2020 | M6
+P: Learn to remove noise step by step. Start from pure static and gradually sculpt an image out of it.
+T: A forward process adds Gaussian noise over T steps. A network learns to predict that noise, and sampling runs the chain in reverse.
+L: Diffusion theory led to DDPM, Stable Diffusion, then diffusion language models.
+
+@ Vision transformer (ViT) | Dosovitskiy et al., 2020 | M6
+P: Cut an image into patches, treat them like words, and a plain transformer sees as well as a CNN, given enough data.
+T: Linear patch embeddings plus position embeddings fed into a standard transformer encoder.
+L: The transformer led to ViT, then CLIP and multimodal LLMs.
+
+@ Contrastive self-supervised learning | SimCLR and MoCo, 2020 | M6
+P: Learn from unlabeled data by making two views of the same thing look alike and different things look different.
+T: InfoNCE-style losses over positive and negative pairs removed the need for labels when pretraining vision models.
+L: Mutual information led to SimCLR and MoCo, then CLIP.
+
+@ wav2vec 2.0 | Facebook AI, 2020 | M6
+P: Learned speech from raw unlabeled audio, then needed only minutes of transcripts to recognize speech.
+T: Masked contrastive learning over quantized speech representations.
+L: Contrastive learning led to wav2vec 2.0, then the Whisper era.
+
+@ AlphaFold 2 | DeepMind, 2020; paper 2021 | M6
+P: Predicted the 3D shapes of proteins from their sequences with near-experimental accuracy, solving a 50-year biology problem. It earned a share of the 2024 Nobel Prize in Chemistry.
+T: An attention-based architecture (the Evoformer) reasoning over residue pairs and multiple sequence alignments.
+L: Transformers plus structural biology led to AlphaFold 2, then AlphaFold 3 (2024).
+
+@ CLIP | OpenAI, 2021 | M6
+P: Learned to match images with their captions from 400 million pairs, so it recognizes things nobody explicitly trained it to label.
+T: Contrastive learning pulls matching image-text embeddings together and pushes mismatches apart, enabling zero-shot classification.
+L: Contrastive learning plus ViT led to CLIP, then text-to-image and multimodal LLMs.
+
+@ DALL-E | OpenAI, 2021 | M6
+P: Generated images from text descriptions.
+T: The original was an autoregressive transformer over discrete image tokens. DALL-E 2 (2022) switched to CLIP embeddings plus diffusion.
+L: CLIP plus generative models led to DALL-E, then Stable Diffusion.
+
+@ LoRA | Hu et al., 2021 | M3
+P: Fine-tune a huge model by training two tiny add-on matrices instead of all its weights, cutting memory needs by orders of magnitude.
+T: W′ = W + BA, where B is d×r and A is r×k with rank r far smaller than d. W stays frozen, and the adapter can be merged back so inference costs nothing extra.
+L: Low-rank approximation led to LoRA, then QLoRA and DoRA.
+
+@ RoPE (rotary position embeddings) | Su et al., 2021 | M2
+P: Encodes each word's position by rotating its vector, so attention naturally depends on how far apart two words are.
+T: Rotates each pair of query and key dimensions by an angle proportional to position, making their dot product depend only on relative distance. Used by LLaMA, Qwen and nanochat.
+L: Positional encodings led to RoPE, then long-context extensions.
+
+@ Switch Transformer | Fedus, Zoph and Shazeer, 2021 | -
+P: Scaled mixture of experts past a trillion parameters by sending each token to a single expert.
+T: Top-1 routing simplified MoE and improved training stability.
+L: Shazeer's MoE led to Switch, then modern MoE LLMs.
+
+@ Codex and code models | OpenAI, 2021 | M7
+P: GPT models trained on code wrote working programs from plain-language comments and powered the first GitHub Copilot.
+T: GPT fine-tuned on public code, evaluated with HumanEval's unit-test pass rates.
+L: GPT-3 led to Codex, then agentic coding tools.
+
+@ Instruction tuning (FLAN) | Wei et al., 2021 | M3
+P: Fine-tune on many tasks phrased as instructions, and the model follows brand-new instructions better.
+T: Multi-task supervised fine-tuning over instruction templates improves zero-shot generalization.
+L: T5 led to FLAN, then InstructGPT and chat models.

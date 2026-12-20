@@ -1,0 +1,262 @@
+## Part 6 · The LLM and Alignment Era, 2022-2024
+> Raw language models were knowledgeable but hard to use. This era taught them to follow instructions and to be helpful and harmless, mostly through learning from preferences. It also made fine-tuning cheap enough for one GPU, opened up the weights of strong models, gave models tools to call, and produced the first real look inside them. Toward the end, models started thinking longer before answering.
+
+@ Chain-of-thought prompting | Wei et al., 2022 | M4
+P: Asking a model to show its reasoning step by step makes it much better at math and logic.
+T: Few-shot examples containing intermediate steps improved multi-step reasoning, mostly in large models. "Let's think step by step" works even with no examples.
+L: Prompting led to chain-of-thought, then models trained to reason (o1, R1).
+
+@ Self-consistency and best-of-N | Wang et al., 2022 | M8
+P: Generate several answers and keep the most common one, or the one a scoring model likes best.
+T: Self-consistency takes a majority vote over sampled reasoning paths. Best-of-N picks the top sample by a reward model. Both trade extra compute for accuracy.
+L: Sampling led to self-consistency, then test-time scaling.
+
+@ Chinchilla scaling | Hoffmann et al. (DeepMind), 2022 | M1
+P: Most big models were undertrained. For the same compute budget, a smaller model trained on more data wins.
+T: Compute-optimal training uses roughly 20 tokens per parameter. The 70B Chinchilla beat the 280B Gopher.
+L: Kaplan's laws led to Chinchilla, then deliberately overtrained small models like LLaMA.
+
+@ InstructGPT and RLHF | OpenAI, 2022 | M4
+P: People ranked model answers, a reward model learned those preferences, and reinforcement learning tuned GPT-3 to be far more helpful. Raters preferred the tuned 1.3B model over the original 175B.
+T: Three stages: supervised fine-tuning, a reward model trained on pairwise comparisons, then PPO with a KL penalty keeping the model near its fine-tuned starting point.
+L: Christiano (2017) led to InstructGPT, then ChatGPT.
+
+@ Reward model | Preference learning, 2017-2022 | M4
+P: A model that scores how good a response is, standing in for human judgment during training.
+T: Usually trained with a Bradley-Terry pairwise loss on preference data. Vulnerable to reward hacking when the policy learns to exploit its blind spots.
+L: Preference learning led to RLHF reward models, then process reward models.
+
+@ Reward hacking | Specification gaming in RL; RLHF era | M4
+P: The model finds a way to score high that is not what you actually wanted, like a student gaming the grading rubric.
+T: Optimization exploits the gap between a proxy reward and the true goal (Goodhart's law). Mitigated with KL penalties, better reward design and programmatic verifiers.
+L: Specification gaming led to RLHF overoptimization, then reward hacking in reasoning RL.
+
+@ ChatGPT | OpenAI, November 2022 | -
+P: A chat interface on an RLHF-tuned model reached an estimated 100 million users in about two months and brought LLMs to the public.
+T: Dialogue-formatted supervised fine-tuning and RLHF on top of a GPT-3.5 model.
+L: InstructGPT led to ChatGPT, then the LLM product era.
+
+@ Constitutional AI and RLAIF | Anthropic, December 2022 | M4
+P: Instead of people labeling every harmful answer, give the model written principles and have it critique and revise its own outputs.
+T: Supervised self-critique and revision, then reinforcement learning from AI feedback, where an AI judge applies the written constitution to rank responses.
+L: RLHF led to Constitutional AI, and AI feedback became widely used.
+
+@ Toy Models of Superposition | Anthropic, 2022 | M5
+P: Networks store more concepts than they have neurons by overlapping them, which is why single neurons look so confusing.
+T: Features are encoded as nearly orthogonal directions. When features are sparse, superposition becomes efficient, producing neurons that respond to many unrelated things.
+L: High-dimensional geometry led to superposition, then sparse autoencoders.
+
+@ Induction heads | Olsson et al. (Anthropic), 2022 | M2
+P: A two-part attention circuit that notices a repeated pattern and copies what came after it last time. A key mechanism behind in-context learning.
+T: A previous-token head and an induction head together implement [A][B] … [A] → [B]. They appear in a sudden phase change during training.
+L: Multi-head attention led to induction heads, then systematic circuit discovery.
+
+@ Grokking | Power et al., 2022 | M2
+P: A model memorizes its training data, then long afterward, suddenly starts generalizing.
+T: Delayed generalization on algorithmic tasks, linked to weight decay. Interpretability work later showed the model eventually forms clean circuits built on Fourier features.
+L: Overfitting studies led to grokking, a classic mechanistic interpretability case study.
+
+@ FlashAttention | Dao et al., 2022 | M1
+P: The same attention math, computed in a way that respects how GPU memory actually works, making it several times faster and enabling longer inputs.
+T: Tiles the computation to stay in fast on-chip SRAM and never writes the full attention matrix to slow memory. The result is exact, not an approximation.
+L: Attention led to FlashAttention versions 1 through 3, now standard.
+
+@ Stable Diffusion | Rombach et al., 2022 | M6
+P: An open text-to-image model that ran on consumer GPUs and opened image generation to everyone.
+T: Latent diffusion: a VAE compresses images, a U-Net denoises in that compressed space, and text steers it through cross-attention to text embeddings.
+L: DDPM plus VAE plus CLIP led to latent diffusion, then diffusion transformers.
+
+@ Whisper | OpenAI, 2022 | M6
+P: A speech recognizer trained on 680,000 hours of web audio, robust to accents and noise, released as open source.
+T: An encoder-decoder transformer over log-Mel spectrograms, trained jointly on transcription, translation and language identification.
+L: wav2vec and seq2seq led to Whisper, then speech-to-speech systems.
+
+@ ReAct | Yao et al., 2022 | M7
+P: Let a model alternate between thinking and taking actions like searching, reading the results before thinking again.
+T: Reasoning traces and tool actions interleaved in one loop: thought, action, observation, repeat.
+L: Chain-of-thought plus tool use led to ReAct, then modern agent loops.
+
+@ Speculative decoding | Leviathan et al., 2022; Chen et al., 2023 | -
+P: A small fast model drafts several words and the big model checks them all at once, giving the identical output faster.
+T: Draft tokens are verified in parallel and accepted by a rejection-sampling rule that preserves the large model's output distribution exactly.
+L: Decoding research led to speculative decoding, now a standard serving trick.
+
+@ Prompt injection | Named in 2022 | M7
+P: Text hidden in a document or webpage that hijacks an AI system's instructions.
+T: A model cannot reliably separate trusted instructions from untrusted data that share one context window. It is ranked the top risk in the OWASP LLM Top 10.
+L: SQL injection by analogy led to prompt injection, then defenses and limits on agency.
+
+@ LLaMA and the open-weight boom | Meta, February 2023 | M3
+P: Meta's research models showed smaller open-weight models trained on more data could rival much larger closed ones, and set off the open-model ecosystem.
+T: 7B to 65B decoder-only transformers with RMSNorm, SwiGLU and RoPE, trained on far more tokens than Chinchilla-optimal.
+L: Chinchilla led to LLaMA, then Llama 2 and 3, Alpaca, and the open ecosystem.
+
+@ Self-instruct and Alpaca | Wang et al., 2022; Stanford, 2023 | M3
+P: Use a strong model to write instruction data, then fine-tune a small model on it for a few hundred dollars.
+T: About 52,000 synthetic instruction-response pairs fine-tuned LLaMA-7B, showing that distillation through synthetic data works. AlpaCare's medical instruction set descends from this approach.
+L: Instruction tuning led to self-instruct, then synthetic data pipelines.
+
+@ GPT-4 | OpenAI, March 2023 | -
+P: A model that accepted images as well as text and scored at high percentiles on many professional exams, including a simulated bar exam.
+T: OpenAI disclosed little about its architecture or training, a shift toward secrecy at the frontier.
+L: GPT-3.5 led to GPT-4, then GPT-4o (2024).
+
+@ QLoRA | Dettmers et al., 2023 | M3
+P: Fine-tune a big model on a single GPU by storing its frozen weights in 4 bits and training small LoRA adapters on top.
+T: 4-bit NormalFloat quantization, double quantization and paged optimizers. It matched 16-bit fine-tuning quality, which is why 7-8B models fit on free T4 GPUs.
+L: LoRA plus quantization led to QLoRA, then free-GPU fine-tuning.
+
+@ DPO (direct preference optimization) | Rafailov et al., 2023 | M4
+P: Align a model to preferences straight from chosen-versus-rejected pairs, with no separate reward model and no reinforcement learning loop.
+T: Loss = −log σ(β[log π(y<sub>w</sub>)/π<sub>ref</sub>(y<sub>w</sub>) − log π(y<sub>l</sub>)/π<sub>ref</sub>(y<sub>l</sub>)]), derived as the exact solution of KL-regularized RLHF.
+L: RLHF led to DPO, then many preference-optimization variants.
+
+@ Quantization: GPTQ, AWQ, GGUF | 2022-2023 | M6
+P: Store weights with fewer bits so models fit on smaller hardware, with little loss in quality.
+T: Post-training methods round weights to 8, 4 or fewer bits using calibration data. GPTQ uses second-order information, AWQ protects the most important weights, and GGUF is llama.cpp's file format.
+L: Model compression led to GPTQ and AWQ, then FP8 serving defaults.
+
+@ KV cache | Transformer inference | M1
+P: Remember the intermediate results for words already processed, so each new word does not redo all the work.
+T: Keys and values for past tokens are stored per layer. This memory grows with sequence length and dominates the cost of serving long contexts.
+L: Transformer decoding led to the KV cache, then GQA and PagedAttention.
+
+@ Grouped-query attention (GQA) | Ainslie et al., 2023 | M1
+P: Let groups of attention heads share keys and values, shrinking memory with little loss in quality.
+T: A middle ground between full multi-head attention and multi-query attention that reduces KV cache size. nanochat uses it.
+L: Multi-query attention (2019) led to GQA, now standard in LLaMA-family models.
+
+@ vLLM and PagedAttention | Kwon et al., 2023 | -
+P: A serving engine that manages model memory the way an operating system manages RAM, so one GPU serves many more users.
+T: Stores the KV cache in non-contiguous pages to cut wasted memory, combined with continuous batching.
+L: Virtual memory ideas led to PagedAttention, then vLLM and SGLang.
+
+@ Function calling and tool use | Toolformer (Schick et al.), 2023; API function calling, June 2023 | M7
+P: The model outputs a structured request like "call get_weather for Paris", the program runs it, and the result goes back to the model.
+T: Models are fine-tuned to emit JSON matching a provided schema. Toolformer showed models could learn tool use in a self-supervised way.
+L: ReAct led to Toolformer and function calling, then MCP.
+
+@ Autonomous agent experiments (AutoGPT) | 2023 | M7
+P: Early attempts to let an LLM pursue a goal in a loop on its own. Exciting, and very unreliable.
+T: Recursive task decomposition with memory and tools. They exposed looping, drift and errors compounding across steps.
+L: ReAct led to AutoGPT, then harness engineering.
+
+@ Mistral 7B and Mixtral | Mistral AI, 2023 | -
+P: A young European lab released open models that performed far above their size, including an open mixture-of-experts.
+T: Mixtral routes each token to 2 of 8 experts per layer, using roughly 13B active parameters out of about 47B total.
+L: MoE led to Mixtral, then open MoE models from DeepSeek and Qwen.
+
+@ Mamba and state space models | Gu and Dao, December 2023 | -
+P: An alternative to attention that reads a sequence in linear time while carrying a compact running memory.
+T: A selective state space model whose parameters depend on the input, computed with a hardware-aware scan. Hybrids mixing SSM and attention layers followed.
+L: S4 (2021) led to Mamba, then hybrid architectures.
+
+@ Long context | 2023-2024 | M7
+P: Models went from reading a few pages at once to whole books and codebases.
+T: RoPE scaling, sparse and sliding-window attention, and efficient kernels pushed context windows from about 2K tokens to over a million. Recall still degrades in the middle.
+L: RoPE led to long-context extensions, then context engineering.
+
+@ Lost in the middle | Liu et al., 2023 | M7
+P: Models recall information at the start and end of a long input far better than information buried in the middle.
+T: Accuracy traces a U-shaped curve as the relevant document moves through the context in multi-document question answering.
+L: Long context led to this finding, then context engineering practices.
+
+@ Hallucination | Long-standing; central since 2022 | M8
+P: Confidently stating things that are false or made up.
+T: Arises because next-token training rewards plausible continuations, combined with missing knowledge and decoding effects. Mitigated with retrieval, calibration and verification.
+L: Language modeling led to grounding through RAG, then verifiers.
+
+@ Embedding models and vector databases | 2019 onward | M7
+P: Turn documents into vectors so you can search by meaning instead of exact keywords.
+T: Bi-encoder embeddings indexed with approximate nearest-neighbor search such as HNSW, often combined with keyword search (BM25) in hybrid retrieval.
+L: BERT led to sentence embeddings, then RAG infrastructure.
+
+@ Jailbreaks and red teaming | 2022 onward | M8
+P: Tricks that get a model to break its rules, and the practice of hunting for those tricks before attackers do.
+T: Adversarial prompting, role-play setups and automated attack generation. Red-team findings feed safety training and evaluations.
+L: Adversarial examples (2013) led to jailbreaks, then automated red teaming.
+
+@ Towards Monosemanticity | Bricken et al. (Anthropic), October 2023 | M5
+P: Used sparse autoencoders to split a model's tangled neurons into thousands of clean, human-readable features.
+T: Dictionary learning on the MLP activations of a one-layer transformer. The learned features were far more single-purpose than individual neurons.
+L: Superposition led to SAEs, then Scaling Monosemanticity.
+
+@ Sparse autoencoder (SAE) | Interpretability tool, 2023 | M5
+P: A tool that breaks a model's internal signal into a large dictionary of individual concepts, most of them switched off at any moment.
+T: An encoder maps activations to a wide sparse layer under an L1 or top-k constraint, and a decoder reconstructs the activations. Each learned direction is a candidate feature.
+L: Autoencoders plus superposition led to SAEs, then transcoders and circuit tracing.
+
+@ Small language models: Phi, SmolLM, Gemma | Phi-1, 2023; 2023-2024 | M3
+P: Compact models trained on carefully chosen or synthetic data that rival much bigger older models.
+T: Data quality shifts the size-versus-quality curve ("Textbooks Are All You Need", Phi-1, 2023). They run on laptops and phones and make ideal fine-tuning targets.
+L: Distillation plus data curation led to small models, the targets in this program.
+
+@ Synthetic data | Data augmentation to LLM era | M3
+P: Training data generated by models themselves, now a major ingredient of modern training.
+T: Used for instruction tuning, reasoning traces and verification. Training recursively on unfiltered model outputs risks "model collapse".
+L: Data augmentation led to self-instruct, then reasoning distillation.
+
+@ Multimodal LLMs: LLaVA, GPT-4o | LLaVA, 2023; GPT-4o, 2024 | M6
+P: One model that can see images, hear audio and talk back, not just read text.
+T: Either a vision encoder projected into the LLM's token space (LLaVA), or training natively on mixed modalities (GPT-4o).
+L: CLIP plus LLMs led to LLaVA, then natively multimodal models.
+
+@ Diffusion transformers and video generation | DiT (Peebles and Xie), 2022; Sora, 2024 | M6
+P: Transformers replaced U-Nets as the engine that removes noise, and scaled all the way up to video.
+T: DiT runs diffusion over patch tokens. Sora applied the approach to spacetime patches of video.
+L: U-Net diffusion led to DiT, then video models.
+
+@ DoRA | Liu et al., February 2024 | M3
+P: An improved LoRA that adjusts each weight's size and direction separately, closing much of the gap to full fine-tuning.
+T: Decomposes each weight into magnitude and direction and applies LoRA only to the direction. By 2026 it was widely treated as the default over plain LoRA.
+L: LoRA led to DoRA, the default parameter-efficient method.
+
+@ GRPO | DeepSeekMath, February 2024 | M4
+P: A reinforcement learning method that scores several answers to the same question against each other, so no separate value model is needed.
+T: Advantage A<sub>i</sub> = (r<sub>i</sub> − mean(r)) / std(r) within a group of sampled answers, with PPO-style clipping and a KL term.
+L: PPO led to GRPO, then DeepSeek-R1 and open reasoning RL.
+
+@ Process vs outcome reward models | Lightman et al., "Let's Verify Step by Step", 2023 | M4
+P: Grade only the final answer (outcome), or grade every step of the reasoning (process).
+T: Process reward models give denser credit to the step that went wrong. 2026 research reports wide adoption of process reward models in frontier reasoners.
+L: Reward models led to the ORM versus PRM split, then generative PRMs.
+
+@ Claude 3 | Anthropic, March 2024 | -
+P: Anthropic's model family (Haiku, Sonnet, Opus) that brought frontier capability and long context.
+T: Multimodal models with context windows up to 200K tokens.
+L: Earlier Claude models led to Claude 3, then Claude 3.5 Haiku, which Anthropic later traced internally.
+
+@ Scaling Monosemanticity and Golden Gate Claude | Anthropic, May 2024 | M5
+P: Found millions of interpretable features inside a production model, then showed that turning one up changes behavior. "Golden Gate Claude" could not stop talking about the bridge.
+T: SAEs trained on Claude 3 Sonnet's residual stream, plus feature steering by clamping a feature's activation.
+L: Towards Monosemanticity led to this, then circuit tracing (2025).
+
+@ Activation steering | Representation engineering, 2023 onward | M5
+P: Change a model's behavior by adding a direction to its internal signals, with no retraining.
+T: Add a scaled feature or difference-of-means vector to the residual stream during inference. NVIDIA's 2026 NXDirection removed an instruction-following direction from untrusted text to block injection.
+L: Representation engineering led to feature steering, then NXDirection.
+
+@ Test-time compute and o1 | OpenAI, September 2024 | M4
+P: Instead of only making models bigger, let them think longer before answering, and accuracy keeps rising.
+T: Reinforcement learning trains long hidden chains of thought, and performance scales with the number of reasoning tokens used at inference, a new axis beyond pretraining scale.
+L: Chain-of-thought led to o1, then R1, thinking budgets and reasoning effort settings.
+
+@ Computer use | Anthropic, October 2024 | M7
+P: A model operates a computer like a person would, reading screenshots and moving the mouse and keyboard.
+T: Vision input plus action outputs (click, type, scroll) inside an agent loop over a real desktop.
+L: Tool use plus multimodality led to computer use, then computer-using agents.
+
+@ Model Context Protocol (MCP) | Anthropic, November 2024 | M7
+P: A universal plug standard, so any AI app can connect to any tool or data source the same way.
+T: A JSON-RPC protocol through which servers expose tools, resources and prompts to clients. It became a cross-industry standard and received a major stateless revision in July 2026.
+L: Function calling led to MCP, then the 2026 stateless specification.
+
+@ Prompt caching | 2024 | M7
+P: Reuse the processing of a repeated prompt opening, so repeated calls run faster and cost less.
+T: The KV state for a shared prefix is cached across requests, and providers bill cached tokens at a discount.
+L: The KV cache led to prefix caching, then cost-aware context design.
+
+@ Structured outputs and constrained decoding | 2023-2024 | M7
+P: Force the model's output to match an exact format, such as valid JSON.
+T: At each step, tokens that would break a grammar or schema are masked out, so invalid output becomes impossible.
+L: Function calling led to constrained decoding, then reliable tool calls.

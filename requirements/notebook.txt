@@ -1,0 +1,3 @@
+# Kaggle and Colab images already include torch, transformers, numpy and matplotlib.
+# Only add what they may be missing. Exact versions used are recorded in every results file.
+huggingface_hub

@@ -1,0 +1,239 @@
+@ Agent evaluation
+E: An agent gets the right final answer, but step-level evaluation shows it called the wrong tool twice and succeeded by luck, a problem that scoring only the final answer would never reveal.
+
+@ MCP stateless revision
+E: Before the revision, an MCP server behind a load balancer needed "sticky" sessions tying each user to one machine. After it, any instance can handle any request, so scaling up means just adding instances.
+
+@ Excessive agency and the OWASP LLM Top 10
+E: An agent that only needs to read appointment slots is given write access to the whole calendar. One successful injection could cancel every appointment; read-only access would have made the same attack harmless.
+
+@ Frontier model standings
+E: Picking a model from a ranking published a few weeks ago can mean choosing last month's leader. Re-check the current standings, and test on your own task, before committing.
+
+@ Scion: agents outgrow Git
+E: A team whose AI agents start generating thousands of merges a day may see its Git hosting and CI slow to a crawl, the same scaling wall Anthropic hit at over 30,000 merges a day.
+
+@ DeepSeek Harness
+E: Run your medical agent inside an open harness that logs every tool call, reasoning step and token count, so when it fails you can replay exactly what happened.
+
+@ NeMo-DCR
+E: Each RL update changes only about 1% of the weights. Sending just those changes instead of the whole model turns an 87.5-minute sync into 150 seconds, so training spends far less time waiting.
+
+@ Reflection Beam
+E: An announcement says "open weights", but there is nothing to download yet. Until the weights and independent benchmarks exist, treat every claim as unverified.
+
+@ The transistor
+E: Every one of the billions of switches inside the GPU training your model is a transistor. The first one, in 1947, was a hand-built device on a laboratory bench.
+
+@ The integrated circuit
+E: Putting an entire circuit on one chip is why a phone today has more computing power than room-sized computers of the 1960s.
+
+@ Moore's law
+E: The Intel 4004 of 1971 had 2,300 transistors. Doubling every two years for 50 years gives tens of billions, roughly the scale of today's largest chips.
+
+@ The World Wide Web
+E: Every Wikipedia article, forum answer and openly published medical guideline became potential training text. Without the web there would be no data to pretrain an LLM.
+
+@ The GPU
+E: Multiplying two 4,096×4,096 matrices takes a laptop CPU a noticeable while; a GPU does it in a small fraction of that time, because thousands of cores work in parallel.
+
+@ CUDA
+E: When you write model.to("cuda") in PyTorch, CUDA is what actually runs the math on the NVIDIA GPU.
+
+@ Common Crawl
+E: nanochat's training text, FineWeb-Edu, is filtered out of Common Crawl: web pages scored for educational quality, keeping the textbook-like ones.
+
+@ GPUs for deep learning
+E: Training that once took weeks on CPUs dropped to days on GPUs, which made running many experiments practical instead of betting everything on one.
+
+@ ImageNet
+E: With only a few thousand labeled images, a deep network overfits. With 1.2 million images across 1,000 classes, AlexNet could learn visual features that generalize.
+
+@ Open-source deep learning frameworks
+E: In PyTorch a working training loop is about 20 lines. Before such frameworks, the same model meant hand-written gradient code and custom GPU programming.
+
+@ The TPU
+E: Choosing the TPU accelerator in a free Kaggle notebook runs your model on Google's AI chip instead of an NVIDIA GPU, often faster for large, matrix-heavy jobs.
+
+@ Tensor cores and mixed precision
+E: Training in BF16 instead of FP32 roughly halves memory use and speeds training on modern GPUs, with nearly the same final accuracy.
+
+@ Hugging Face Hub and the Transformers library
+E: One line, from_pretrained("Qwen/Qwen3-1.7B"), downloads the model, its tokenizer and its configuration, ready to fine-tune. This is how Module 3 starts.
+
+@ Distributed training
+E: A model too large for one GPU's memory is split across 8 GPUs, each holding part of the weights, exchanging results every step as if they were one giant chip.
+
+@ Curated open pretraining datasets
+E: Raw web text teaches a model spam and boilerplate. Filtered, deduplicated text such as FineWeb gives better results from the same amount of compute.
+
+@ H100 and FP8
+E: Serving a chatbot in FP8 instead of 16-bit roughly halves the memory per weight, letting the same GPU serve more users with little loss in quality.
+
+@ llama.cpp, Ollama and local inference
+E: Run "ollama run llama3.2" on a laptop and chat with a model fully offline, so patient data never leaves the machine.
+
+@ Continuous batching
+E: As the diagram shows, the same ten requests finish at t = 12 instead of t = 18, because each finished slot immediately takes new work instead of waiting for the whole batch.
+
+@ Free cloud GPUs
+E: A LoRA fine-tuning run for Module 3 can fit inside a single 12-hour Kaggle session on a free T4, at zero cost.
+
+@ Power and data-center limits
+E: A frontier-scale data center can draw as much power as a small city, which is why AI companies now negotiate directly for power plants and grid capacity.
+
+@ Accuracy, precision, recall and F1
+E: As the diagram shows, a screening model can be 95% accurate while 30 of its 110 alarms are false and 20 sick patients are missed. Accuracy alone hides both problems.
+
+@ Confusion matrix
+E: A skin-lesion model's confusion matrix shows it repeatedly mistakes one harmless mole type for melanoma, a specific error that an overall accuracy number would never reveal.
+
+@ ROC curve and AUC
+E: Choosing a threshold for a sepsis alert, moving along the ROC curve shows you can catch 95% of cases with more false alarms, or fewer cases with far fewer alarms. Clinicians pick the tradeoff.
+
+@ Calibration
+E: A model that says "90% likely benign" but is right only 70% of the time misleads clinicians. After calibration, a stated 90% means right about 90% of the time.
+
+@ BLEU and ROUGE
+E: A summary saying "patient improved" scores low ROUGE against the reference "condition got better", even though they mean the same thing, which is why these metrics are fading.
+
+@ GLUE and SuperGLUE
+E: Within about a year of GLUE's release, models beat its human baseline, so the harder SuperGLUE had to replace it.
+
+@ MMLU
+E: A model scoring 90% on MMLU overall can still score lower on its professional medicine subset, which is why this program evaluates on the medical subsets specifically.
+
+@ HumanEval and pass@k
+E: A model solves a coding problem in 1 of 10 attempts: pass@1 is low, pass@10 is high. For an agent running unattended, pass@1 is the number that matters.
+
+@ GSM8K
+E: "Sara has 3 boxes of 12 pens and gives away 7. How many are left?" The answer is exactly 29, so a program can check it automatically and reward it during RL.
+
+@ Medical QA benchmarks: MedQA, MedMCQA, PubMedQA
+E: A MedMCQA item has one clinical question, four options and one correct answer, so your model's accuracy on held-out items is unambiguous. These questions power Modules 3, 4 and 8.
+
+@ Open Medical LLM Leaderboard
+E: Before fine-tuning, see where a small base model scores across the leaderboard's nine datasets; after Module 3, run your fine-tuned version on the same nine and compare.
+
+@ Data contamination
+E: A model scores 85% on MedQA, but its training data contained MedQA's questions; on fresh questions of the same kind it scores far lower. The 85% measured memory, not skill.
+
+@ Benchmark saturation
+E: When every frontier model scores above 90% on a benchmark, a 1-point difference is mostly noise and tells you little about which model suits your task.
+
+@ GPQA and Humanity's Last Exam
+E: GPQA's questions are written so that skilled non-experts with full web access still get most of them wrong, so a model scoring well shows expertise beyond simple lookup.
+
+@ ARC-AGI
+E: Shown three examples where colored shapes get mirrored, a person instantly applies the rule to a fourth grid, while many models still fail such simple-looking new rules.
+
+@ Chatbot Arena
+E: You type one question, see two anonymous answers side by side, and vote for the better one. Thousands of such votes produce the ranking.
+
+@ SWE-bench
+E: An agent gets a real GitHub issue and the repository. It passes only if its patch makes the repository's previously failing tests pass without breaking the others.
+
+@ Consistency over repeated trials (pass^k)
+E: An agent that succeeds 80% of the time per attempt succeeds on all 5 of 5 independent runs only about 33% of the time (0.8 multiplied by itself 5 times), the reliability that production actually needs.
+
+@ LLM-as-a-judge
+E: A judge model prefers the longer of two answers even when the shorter one is more accurate. Checking the judge against human-graded examples exposes this bias before you trust its scores.
+
+@ Human evaluation and annotator agreement
+E: Three clinicians rate the same 100 chatbot answers. If they rarely agree, the rating criteria are too vague and must be tightened before the scores mean anything.
+
+@ lm-evaluation-harness
+E: One command runs your base and fine-tuned models on MedQA, MedMCQA and PubMedQA with identical prompts and scoring, so the comparison is fair. This is the backbone of Module 8.
+
+@ Golden datasets
+E: Every time your agent fails on a real ticket, that ticket joins the golden set. Every future version must pass all of them, so old bugs cannot quietly return.
+
+@ Evaluation ladders and CI gates
+E: A pull request that drops medical accuracy on the golden set from 62% to 55% fails the CI check, and the merge is blocked automatically.
+
+@ GPT and gpt-oss
+E: This program's earlier stages called gpt-oss-120b for free through Groq, getting a strong open-weight OpenAI model without paying for the GPT API.
+
+@ Claude
+E: In long agentic coding sessions, Claude's tool use and large context let it work across a whole repository instead of one file at a time.
+
+@ Gemini
+E: This program's ticket-triage agent runs gemini-3.5-flash on the free tier. When gemini-2.5-flash was retired, changing one model name was the fix.
+
+@ Llama
+E: Download Llama-3.2-1B, run it through the circuit tracer, and inspect how it answers a medical fact question, all with open weights on a free GPU.
+
+@ Qwen
+E: Fine-tune Qwen3-1.7B on MedMCQA in Module 3, then use Qwen3-4B with the circuit tracer in Module 5; both come from one family, so what you learn carries across.
+
+@ DeepSeek
+E: Run a distilled R1 model locally and watch it write long step-by-step reasoning before answering, the behavior that GRPO trained into the original.
+
+@ Mistral
+E: Mistral 7B runs comfortably on a laptop GPU once quantized, and became a common base for community fine-tunes, including the medical model BioMistral.
+
+@ Gemma
+E: Gemma Scope's ready-made sparse autoencoders let you inspect Gemma-2-2B's features without training your own, saving hours of GPU time.
+
+@ Phi and SmolLM
+E: A full fine-tuning run on SmolLM-135M takes minutes, perfect for testing that a training pipeline works before spending hours on a bigger model.
+
+@ GPT-2 and Pythia
+E: Load GPT-2 small in TransformerLens on an ordinary laptop CPU, switch off one attention head, and watch a specific behavior break. This is Module 2's first experiment.
+
+@ BERT-family and embedding models
+E: Embed 10,000 clinical guidelines with a BGE model, and a question about "kids' fever medicine dosing" retrieves pediatric fever guidance even when the wording differs.
+
+@ Medical models: Med-PaLM, Meditron, Med-LLaMA3
+E: Compare your Module 3 model against an open medical fine-tune such as Meditron on the same benchmark to see whether your small model is competitive. Neither is ready for real patients.
+
+@ ResNet, ViT and timm
+E: One line, timm.create_model("resnet18", pretrained=True), gives you a model to fine-tune on a few thousand skin images in Module 6.
+
+@ CLIP and SigLIP
+E: Search 5,000 unlabeled photos by typing "a red car parked at night", because images and text share one embedding space; no labels were ever needed.
+
+@ Segment Anything (SAM) and MedSAM
+E: Click once on a kidney in a CT slice and MedSAM outlines its boundary, work that can take a person minutes to trace by hand.
+
+@ Stable Diffusion and FLUX
+E: Generate illustrations for a patient education leaflet locally, without sending anything to an outside service.
+
+@ Whisper as a starting audio model
+E: Transcribe a 10-minute recorded consultation with Whisper tiny on a free GPU, then compare its errors with Whisper small on the same audio. Part of Module 6.
+
+@ VideoMAE
+E: Fine-tune VideoMAE to classify short clips of an exercise as correct or incorrect form, using only a few hundred labeled clips thanks to its pretraining.
+
+@ LLaVA and Qwen-VL
+E: Show Qwen-VL a photo of a printed lab report and ask "which values are flagged high?"; it reads the image and lists them.
+
+@ LLaDA
+E: Run LLaDA and an autoregressive model of similar size on the same prompt and compare how each fills in its text, the contrast the diffusion-language-model diagram shows.
+
+@ Hugging Face Hub
+E: At the end of every Kaggle training session, push_to_hub saves your model before the session is wiped. Module 0 sets this up.
+
+@ Ollama library
+E: Pull a quantized model and query it from your own Python script on localhost, a free, offline backend for agent experiments.
+
+@ Kaggle Models
+E: Add Gemma to a Kaggle notebook straight from the Models panel, already sitting next to the free GPU, with no separate download.
+
+@ PyTorch Hub and torchvision
+E: torchvision.models.resnet18(weights="DEFAULT") gives you a pretrained image model in one line.
+
+@ ModelScope
+E: A new Qwen release sometimes appears on ModelScope before anywhere else, so checking it can get you a model days earlier.
+
+@ ONNX Model Zoo
+E: Export your fine-tuned classifier to ONNX and run it inside a Windows desktop app or a web browser, without installing PyTorch at all.
+
+@ Neuronpedia
+E: Before training your own sparse autoencoders, search Neuronpedia for a feature like "medication dosage" in Gemma-2-2B and see the exact text that activates it.
+
+@ Research lab GitHub repositories
+E: A paper's results are hard to reproduce from the text alone; its official GitHub repository often contains the exact training script and settings used.
+
+@ Hugging Face and Kaggle datasets
+E: load_dataset("openlifescienceai/medmcqa") gives you over 190,000 questions with official splits in one line, the starting point of Module 3.

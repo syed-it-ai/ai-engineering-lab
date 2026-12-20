@@ -1,0 +1,270 @@
+## Part 2 · Before Machines Learned, 1943-1979
+> AI began as an attempt to copy the brain and to capture reasoning as logic. Both ideas worked on paper and stalled in practice, twice. This part explains why the field nearly died, and which buried ideas came back decades later to power everything you will build.
+
+@ The artificial neuron | McCulloch and Pitts, 1943 | M2
+P: The first mathematical model of a brain cell. It adds up incoming signals and fires if the total passes a threshold.
+T: A binary threshold unit that outputs 1 when Σ w<sub>i</sub>x<sub>i</sub> ≥ θ. They proved networks of such units can compute logical functions.
+L: Neuroscience led to the perceptron, then to every neural network.
+
+@ Information theory | Shannon, 1948 | M1
+P: Claude Shannon showed information can be measured in bits, and worked out how far any message can be compressed.
+T: Defined entropy and channel capacity. Shannon also built letter-level n-gram models of English, an early statistical language model.
+L: Shannon (1948) led to cross-entropy loss and the idea that language modeling is compression.
+
+@ Hebbian learning | Hebb, 1949 | -
+P: "Cells that fire together wire together." Connections strengthen when they are used together.
+T: Δw ∝ x·y. An early unsupervised learning rule and the ancestor of associative memory models.
+L: Hebb (1949) led to Hopfield networks, then to associative-memory views of attention.
+
+@ The Turing test | Turing, 1950 | -
+P: Alan Turing's proposal: if you cannot tell a machine from a person in conversation, treat it as intelligent.
+T: The "imitation game" from Computing Machinery and Intelligence. It framed intelligence by behavior and still shapes debates about chatbots.
+L: Turing (1950) led to ELIZA, then to debates about modern chat assistants.
+
+@ Dynamic programming and the Bellman equation | Bellman, 1950s | M4
+P: Solve a big decision by breaking it into smaller ones and reusing their answers.
+T: V(s) = max<sub>a</sub> [r(s,a) + γV(s′)]. This recursive equation is the mathematical core of reinforcement learning.
+L: Bellman led to Q-learning, then to modern RL.
+
+@ The Dartmouth workshop and the name "AI" | McCarthy, Minsky, Rochester, Shannon, 1956 | -
+P: The 1956 summer meeting that named the field and launched it.
+T: The proposal claimed every feature of intelligence could in principle be described precisely enough for a machine to simulate it.
+L: Dartmouth led to symbolic AI and to the field as a whole.
+
+@ Symbolic AI (GOFAI) | 1950s-1980s | -
+P: Early AI that tried to capture intelligence with hand-written rules and logic instead of learning from data.
+T: Logic, search and knowledge representation over symbols. Strong on puzzles and proofs, brittle on messy real-world perception.
+L: The Logic Theorist (1956) led to expert systems, then to today's neurosymbolic hybrids.
+
+@ The perceptron | Rosenblatt, 1958 | M2
+P: The first machine that learned from examples, adjusting its own weights whenever it made a mistake.
+T: Update w ← w + η(y − predicted y)x. Guaranteed to converge when the two classes can be separated by a straight line.
+L: The artificial neuron led to the perceptron, then to multilayer networks.
+
+@ LISP | McCarthy, 1958 | -
+P: The programming language of early AI, built for manipulating symbols and lists.
+T: Introduced garbage collection, recursion as a core idiom, and code as data. It dominated AI research for decades.
+L: LISP led to expert systems, and its ideas live on in Python and functional programming.
+
+@ The term "machine learning" | Samuel, 1959 | M4
+P: Arthur Samuel's checkers program improved by playing against itself, and he named the idea machine learning.
+T: Used a learned evaluation function, early self-play and lookahead search.
+L: Samuel (1959) led to TD-Gammon, then AlphaGo's self-play.
+
+@ ELIZA | Weizenbaum, 1966 | -
+P: An early chatbot that imitated a therapist by rephrasing what you typed. People still felt understood.
+T: Pattern matching and substitution rules with no real understanding. It named the "ELIZA effect": crediting machines with understanding they do not have.
+L: ELIZA led to rule-based chatbots, then LLM chat assistants.
+
+@ Hidden Markov models | Baum and colleagues, late 1960s | M6
+P: Infers a hidden sequence you cannot see from the clues you can. For decades, the backbone of speech recognition.
+T: A Markov chain over hidden states with emission probabilities, trained with the Baum-Welch (expectation-maximization) algorithm and decoded with Viterbi.
+L: HMMs led to classic speech recognition, replaced by deep learning in the 2010s.
+
+@ Search algorithms and A* | Hart, Nilsson and Raphael, 1968 | -
+P: Systematically exploring possible moves or paths to find a good one.
+T: A* ranks options by cost so far plus a heuristic estimate of remaining cost, and finds the optimal path whenever the heuristic never overestimates.
+L: A* led to game-tree search, then MCTS, then search at test time in reasoning models.
+
+@ Perceptrons and the XOR problem | Minsky and Papert, 1969 | M2
+P: Proved a single-layer perceptron cannot learn even simple patterns like "exclusive or", and neural network funding dried up.
+T: Formalized the limits of single-layer linear separators. Multilayer networks could solve XOR, but nobody yet had a good way to train them.
+L: The XOR critique led to the AI winter, then to backprop solving it (1986).
+
+@ Reverse-mode differentiation and early backprop | Linnainmaa, 1970; Werbos, 1974 | M1
+P: The training method that would eventually unlock neural networks was described years before anyone paid attention.
+T: Linnainmaa formalized reverse-mode differentiation in 1970. Werbos applied it to multilayer networks in his 1974 thesis, largely unnoticed until 1986.
+L: Linnainmaa and Werbos led to the famous 1986 backprop paper.
+
+@ Expert systems and MYCIN | Stanford, 1970s | M3
+P: Programs that encoded a specialist's knowledge as if-then rules. MYCIN recommended antibiotics for blood infections, the same medical domain this program uses.
+T: Rule-based inference with certainty factors. MYCIN performed comparably to specialists in evaluations but was never put into clinical use.
+L: Symbolic AI led to MYCIN, a direct ancestor of modern medical AI.
+
+@ Knowledge representation | 1970s | -
+P: How to write down facts about the world so a computer can reason with them.
+T: Semantic networks, frames and ontologies. The ancestors of the knowledge graphs used alongside retrieval today.
+L: 1970s symbolic AI led to knowledge graphs, then GraphRAG.
+
+@ The first AI winter | about 1974-1980 | -
+P: A period when AI hype collapsed and funding was cut after big promises went unmet.
+T: Triggered partly by critical reviews such as the UK's Lighthill report (1973) and by the combinatorial explosion that sank symbolic methods on real problems.
+L: Overpromising led to funding cuts, a pattern repeated in later hype cycles.
+
+## Part 3 · Machines Learn From Data, 1980-2011
+> The key shift of this era: stop writing rules, start fitting models to data. Backpropagation made multilayer networks trainable, statistics produced a toolkit that still runs much of the world, and reinforcement learning took its modern shape. Deep networks existed, but data and compute were not yet big enough to show what they could do.
+
+@ Neocognitron | Fukushima, 1980 | M6
+P: A vision network modeled on the visual cortex, the direct ancestor of convolutional networks.
+T: Hierarchical layers of local feature detectors and pooling, inspired by Hubel and Wiesel's studies of the visual cortex, but trained without backprop.
+L: Visual neuroscience led to the neocognitron, then CNNs.
+
+@ Hopfield network | Hopfield, 1982 | -
+P: A network that stores memories and recalls a whole memory from just a fragment of it.
+T: A recurrent network that settles into low points of an energy function. Hopfield shared the 2024 Nobel Prize in Physics, and modern Hopfield networks turn out to be closely related to attention.
+L: Hebbian learning led to Hopfield networks, then the modern Hopfield-attention link (2020).
+
+@ Boltzmann machine | Hinton and Sejnowski, 1985 | -
+P: A randomized network that learns the probability distribution of its training data.
+T: An energy-based model with hidden units, trained by sampling. Restricted Boltzmann machines later enabled deep belief nets. Hinton shared the 2024 Nobel Prize in Physics with Hopfield.
+L: Statistical physics led to Boltzmann machines, then deep belief nets (2006).
+
+@ Backpropagation | Rumelhart, Hinton and Williams, 1986 | M1
+P: The method that tells every weight in a multilayer network how much it contributed to the error, so all of them can be corrected at once.
+T: Applies the chain rule backward from the loss through each layer to compute every gradient efficiently. Their 1986 Nature paper made it famous.
+L: Linnainmaa and Werbos led to the 1986 paper, then to every trained neural network.
+
+@ Multilayer perceptron (MLP) | 1980s | M2
+P: Layers of neurons stacked with bends between them, able to learn almost any pattern.
+T: Alternating linear layers and nonlinear activations, trained by backprop. The feed-forward block inside every transformer layer is an MLP.
+L: The perceptron plus backprop led to MLPs, then transformer feed-forward blocks.
+
+@ Decision trees | CART (Breiman et al.), 1984; ID3 (Quinlan), 1986 | -
+P: A flowchart of yes/no questions learned from data, easy for people to read.
+T: Greedily splits on whichever feature most reduces impurity (Gini or entropy). Alone, trees overfit easily.
+L: Decision trees led to random forests, then gradient boosting.
+
+@ Recurrent neural network (RNN) | Jordan, 1986; Elman, 1990 | -
+P: A network with a memory loop that reads a sequence such as text or audio one step at a time.
+T: h<sub>t</sub> = f(Wh<sub>t−1</sub> + Ux<sub>t</sub>), trained with backpropagation through time. It struggles to remember things from far back in the sequence.
+L: RNNs led to LSTMs, which transformers later replaced.
+
+@ Temporal difference learning | Sutton, 1988 | M4
+P: Learn to predict future rewards from the difference between one guess and the next, without waiting for the final outcome.
+T: TD error δ = r + γV(s′) − V(s) updates value estimates online. A cornerstone of reinforcement learning.
+L: Bellman led to TD learning, then Q-learning and actor-critic methods.
+
+@ Convolutional neural network (CNN) | LeCun, 1989; LeNet-5, 1998 | M6
+P: A network that scans an image with small learned filters, great at spotting edges, shapes and objects anywhere in a picture.
+T: Weight-shared convolution kernels plus pooling make detection work regardless of position. LeNet read handwritten digits on bank checks.
+L: The neocognitron led to LeNet, then AlexNet and ResNet.
+
+@ Universal approximation theorem | Cybenko, 1989; Hornik, 1991 | -
+P: A big enough network with just one hidden layer can approximate any reasonable function, at least in principle.
+T: It guarantees such weights exist. It does not promise that training will find them or that the required width is practical.
+L: MLPs led to Cybenko's proof, then to deep learning theory.
+
+@ Q-learning | Watkins, 1989 | M4
+P: Learn how good each action is in each situation, purely from trial and error.
+T: Q(s,a) ← Q(s,a) + α[r + γ max<sub>a′</sub> Q(s′,a′) − Q(s,a)]. It learns without a model of the environment and from actions it did not choose.
+L: TD learning led to Q-learning, then DQN (2013).
+
+@ Vanishing and exploding gradients | Hochreiter, 1991 | M1
+P: In deep or long networks, the learning signal shrinks to nothing or blows up as it travels backward through many steps.
+T: Repeated multiplication by Jacobians with norms below or above 1. Later fixed by LSTMs, ReLU, careful initialization, normalization and residual connections.
+L: Hochreiter (1991) led to LSTMs, then ResNet and normalization layers.
+
+@ Policy gradient (REINFORCE) | Williams, 1992 | M4
+P: Make the actions that led to good results more likely and the ones that led to bad results less likely.
+T: ∇J = E[∇ log π(a|s) · R]. The direct ancestor of PPO, RLHF and GRPO, which train today's LLMs.
+L: Williams (1992) led to actor-critic, PPO, then GRPO.
+
+@ TD-Gammon | Tesauro, 1992 | M4
+P: A backgammon program that taught itself to near world-champion level by playing against itself.
+T: A neural value function trained with TD(λ) through self-play. An early landmark for neural reinforcement learning.
+L: Samuel's checkers led to TD-Gammon, then AlphaGo.
+
+@ Support vector machine (SVM) | Cortes and Vapnik, 1995 | -
+P: Finds the dividing line between two classes that leaves the widest possible gap from both.
+T: Convex max-margin optimization. With the kernel trick it handles data that no straight line can split. It dominated machine learning before deep learning.
+L: Vapnik's learning theory led to SVMs, largely displaced by deep nets on perception tasks.
+
+@ The kernel trick | Aizerman, 1964; Boser, Guyon and Vapnik, 1992 | -
+P: Compute similarities as if the data lived in a much higher-dimensional space, without ever building that space.
+T: Replace each dot product with a kernel k(x, x′) = φ(x)·φ(x′). This made SVMs nonlinear.
+L: Kernels led to nonlinear SVMs, and attention can be viewed as a kernel smoother.
+
+@ Ensembles: bagging and boosting | AdaBoost (Freund and Schapire), 1995; bagging (Breiman), 1996 | -
+P: Combine many weak models so their individual mistakes cancel out.
+T: Bagging trains models on resampled data and averages them. Boosting trains models in sequence, each focusing on the errors left by the previous ones.
+L: Ensembles led to random forests and gradient boosting.
+
+@ LSTM | Hochreiter and Schmidhuber, 1997 | -
+P: An RNN with gates that decide what to remember and what to forget, so it can hold information over long stretches.
+T: Input, forget and output gates protect a cell state that lets gradients flow across many steps. It powered speech recognition and translation through the mid-2010s.
+L: The vanishing gradient problem led to LSTM, then GRU, then transformers.
+
+@ Deep Blue | IBM, 1997 | -
+P: The chess computer that beat world champion Garry Kasparov.
+T: Specialized hardware running alpha-beta search with a hand-crafted evaluation function. Brute-force search, not learning.
+L: Game-tree search led to Deep Blue, then AlphaZero's learned evaluation.
+
+@ Linear and logistic regression | 19th century; Cox, 1958 | M1
+P: Fit a straight line to data, or a curve that outputs a probability for a yes/no question.
+T: Linear regression minimizes squared error. Logistic regression applies a sigmoid and minimizes cross-entropy, and is exactly a one-layer neural network.
+L: Least squares led to logistic regression, then to neural network output layers.
+
+@ k-nearest neighbors | Fix and Hodges, 1951 | M7
+P: Classify something by looking at the most similar examples you already know.
+T: Makes predictions from distances to stored examples, with no training at all. The same idea powers vector search in retrieval systems.
+L: k-NN led to vector databases and retrieval-augmented generation.
+
+@ k-means clustering | Lloyd, 1957 | M6
+P: Sort unlabeled data into k groups around centers that keep moving until they settle.
+T: Alternates assigning each point to its nearest centroid and recomputing the centroids. Used in data curation and in building codebooks for vector quantization.
+L: k-means led to vector quantization, then the codebooks in VQ-VAE and audio tokenizers.
+
+@ Principal component analysis (PCA) | Pearson, 1901; Hotelling, 1933 | M2
+P: Find the few directions along which the data varies most, and drop the rest.
+T: The top eigenvectors of the covariance matrix, equivalently the SVD of centered data. Used to visualize embeddings and probe what a layer represents.
+L: PCA led to embedding visualization and representation probing.
+
+@ Naive Bayes | Bayes' theorem applied | -
+P: A simple classifier that treats every clue as independent, and still works surprisingly well for spam filtering.
+T: P(class | words) ∝ P(class) Π P(word | class). Fast and robust as a text baseline.
+L: Bayes' theorem led to 1990s-2000s spam filters and text baselines.
+
+@ N-gram language models | Shannon, 1948, through the 2000s | M1
+P: Predict the next word from the previous few words by counting how often those sequences appear.
+T: P(w<sub>t</sub> | previous n−1 words) estimated from counts with smoothing. Powered speech recognition and translation for decades.
+L: Shannon led to statistical translation, then neural language models.
+
+@ Statistical machine translation | IBM, early 1990s | -
+P: Translation learned from millions of paired sentences instead of hand-written grammar rules.
+T: The IBM models aligned words probabilistically, and phrase-based systems dominated until neural translation took over around 2016.
+L: N-grams led to the IBM models, then seq2seq, then transformers.
+
+@ Latent semantic analysis | Deerwester et al., 1990 | -
+P: Represent words by the documents they appear in, then compress that table to reveal hidden topics.
+T: SVD of a term-document matrix. An early method built on the idea that meaning comes from context.
+L: SVD led to LSA, then word2vec.
+
+@ Random forest | Breiman, 2001 | -
+P: Hundreds of decision trees, each trained on a random slice of data and features, voting together.
+T: Bagging plus random feature subsets makes trees disagree in useful ways. Robust and strong on table-shaped data with little tuning.
+L: Decision trees plus bagging led to random forests, still a baseline on tabular data.
+
+@ Gradient boosting and XGBoost | Friedman, 2001; XGBoost, 2014 | -
+P: Build trees one after another, each fixing the errors that remain. Still the champion for spreadsheet-style data.
+T: Each new tree is fit to the negative gradient of the loss. XGBoost, LightGBM and CatBoost made it fast and dominant in tabular competitions.
+L: Friedman (2001) led to XGBoost, now challenged by tabular foundation models.
+
+@ Neural probabilistic language model | Bengio et al., 2003 | M1
+P: The first neural network that predicted the next word using learned word vectors.
+T: Learned embeddings feeding an MLP over a fixed window of previous words. It beat n-gram models on perplexity.
+L: N-grams led to Bengio (2003), then word2vec and transformers.
+
+@ Monte Carlo tree search (MCTS) | Coulom; Kocsis and Szepesvári, 2006 | M4
+P: Choose a move by simulating many random games from the current position and favoring the moves that win most often.
+T: Balances exploring new moves against exploiting good ones using the UCT formula. Combined with neural networks in AlphaGo.
+L: Monte Carlo methods led to MCTS, then AlphaGo.
+
+@ Autoencoders and sparse autoencoders | 1980s; denoising autoencoders, 2008 | M5
+P: A network that squeezes its input into a small code and rebuilds it. The code captures what matters.
+T: An encoder and decoder trained on reconstruction loss. Adding a sparsity penalty, sparse autoencoders became the main interpretability tool decades later.
+L: Autoencoders led to denoising autoencoders, then sparse autoencoders for interpretability (2023).
+
+@ Deep belief networks | Hinton et al., 2006 | -
+P: Showed deep networks could be trained by building them one layer at a time, reviving interest under the name "deep learning".
+T: Greedy layer-wise pretraining of restricted Boltzmann machines, then fine-tuning. Later made unnecessary by better initialization and ReLU.
+L: Boltzmann machines led to DBNs, then the deep learning revival.
+
+@ The Netflix Prize | Netflix, 2006-2009 | -
+P: A $1 million competition to improve movie recommendations that popularized matrix factorization and ensembles.
+T: Latent factor models factorized the user-by-movie rating matrix. The winning team blended over a hundred models.
+L: SVD led to collaborative filtering, then modern recommender systems.
+
+@ The second AI winter | about 1987-1993 | -
+P: Expert systems proved costly and brittle, the specialized LISP-machine market collapsed, and AI fell out of favor again.
+T: Hand-built rule bases were expensive to maintain, and cheap general-purpose desktop computers undercut specialized AI hardware.
+L: The collapse of expert systems led to the rise of statistical machine learning in the 1990s.

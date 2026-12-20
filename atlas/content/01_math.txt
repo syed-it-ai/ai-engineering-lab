@@ -1,0 +1,264 @@
+## Part 1 · The Math Toolkit
+> Every idea later in this atlas runs on a small set of math tools. You do not need to master them before building. Each one appears here once, with the exact place it shows up in your own experiments, so the formula always arrives as the explanation for something you have already watched happen.
+
+### Linear algebra: how AI stores and moves information
+
+@ Scalars, vectors, matrices, tensors | 1850s onward, Cayley and Sylvester | M1
+P: A single number, a list of numbers, a grid of numbers, and a block with more dimensions. Every input, weight and output in AI is one of these.
+T: A tensor is an n-dimensional array. A model's parameters, activations and gradients are all tensors, and training is a long sequence of GPU-accelerated operations on them.
+L: Matrix algebra (1850s) led to every modern framework's tensor type, including PyTorch.
+
+@ Dot product | 19th-century vector analysis | M2
+P: Multiply two lists item by item and add the results. A big number means the two lists point the same way.
+T: a·b = Σ a<sub>i</sub>b<sub>i</sub> = ‖a‖‖b‖cos θ. It is the core operation inside a neuron, inside attention scores, and inside embedding similarity.
+L: Vector analysis led to the neuron's weighted sum, then to attention's QK<super>T</super>.
+
+@ Matrix multiplication | Cayley, 1858 | M1
+P: Thousands of dot products done at once. It is the single operation that consumes most of the computing power spent on AI.
+T: (AB)<sub>ij</sub> = Σ<sub>k</sub> A<sub>ik</sub>B<sub>kj</sub>. A dense layer is y = Wx + b, and GPUs exist largely to run huge batches of these in parallel.
+L: Matrix algebra led to GPU matmul kernels, then to tensor cores.
+
+@ Linear transformation | Linear algebra | M2
+P: Multiplying by a matrix stretches, rotates or squashes space. Each layer reshapes the data so the answer becomes easier to read off.
+T: A matrix defines a linear map. A stack of linear maps is still just one linear map, which is exactly why nonlinear activation functions are placed between layers.
+L: Linear algebra led to neural layers, and to the reason activations are needed.
+
+@ Norm | Euclidean geometry | M3
+P: The length of a vector.
+T: The L2 norm is ‖x‖<sub>2</sub> = √(Σ x<sub>i</sub><super>2</super>) and the L1 norm is Σ|x<sub>i</sub>|. Norms drive weight decay, gradient clipping and normalization layers.
+L: Geometry led to regularization and gradient clipping.
+
+@ Cosine similarity | Vector geometry | M7
+P: Checks whether two vectors point in the same direction, ignoring how long they are. It is how "closeness of meaning" gets scored.
+T: cos(a,b) = a·b / (‖a‖‖b‖), ranging from −1 to 1. It is the standard metric for comparing embeddings in search and retrieval-augmented generation.
+L: The dot product led to word2vec analogies, then to vector databases.
+
+@ Eigenvectors and eigenvalues | Euler and Cauchy, 18th-19th century | -
+P: Special directions that a matrix only stretches and never turns. They reveal the matrix's main axes.
+T: Av = λv. Eigen-decomposition of a covariance matrix gives PCA, and the spectrum of weight matrices is used to study training stability.
+L: Classical analysis led to PCA and spectral methods.
+
+@ Singular value decomposition (SVD) | Beltrami and Jordan, 1870s | M3
+P: Splits any matrix into rotate, stretch, rotate, revealing which few directions carry most of the information.
+T: A = UΣV<super>T</super>. Keeping only the largest singular values gives the best possible low-rank approximation of A, the idea underneath LoRA and model compression.
+L: SVD led to PCA and latent semantic analysis, then to LoRA's low-rank assumption.
+
+@ Low-rank approximation | Follows from SVD | M3
+P: Most big matrices can be summarized by a handful of patterns, so you can store or change them cheaply.
+T: Approximate a weight matrix W by a product BA of rank r, far smaller than W's dimensions. This is the theoretical basis of LoRA, DoRA and compression.
+L: SVD led to LoRA (2021), then DoRA (2024).
+
+@ High-dimensional geometry | Concentration of measure | M5
+P: In spaces with thousands of dimensions, intuition breaks. Almost every pair of random directions is nearly perpendicular.
+T: Random high-dimensional vectors are close to orthogonal, so a model can pack far more concepts than it has neurons. This is the root of superposition.
+L: Geometry led to superposition (2022), then sparse autoencoders.
+
+### Calculus: how AI learns
+
+@ Derivative | Newton and Leibniz, 1660s-1680s | M1
+P: How fast an output changes when you nudge an input a tiny bit.
+T: f'(x) = lim (f(x+h) − f(x)) / h as h shrinks to zero. Training is the repeated use of derivatives of the loss with respect to every weight.
+L: Calculus led to gradient descent, then backpropagation.
+
+@ Partial derivative and gradient | Multivariable calculus | M1
+P: With millions of weights, the gradient is one list that says, for every weight, which direction to move it and how strongly.
+T: ∇L = (∂L/∂θ<sub>1</sub>, …, ∂L/∂θ<sub>n</sub>), pointing in the direction where the loss rises fastest. Training steps the opposite way.
+L: Multivariable calculus led to gradient descent.
+
+@ Chain rule | Leibniz, 1676 | M1
+P: To see how something deep inside a network affects the final output, multiply together the effect of each step along the way.
+T: dy/dx = (dy/du)(du/dx). Applied layer by layer from the loss backward, this is exactly backpropagation.
+L: The chain rule led to reverse-mode automatic differentiation, then backprop.
+
+@ Jacobian and Hessian | 19th-century analysis | -
+P: The Jacobian collects every first-order effect of a function. The Hessian measures curvature: how the slope itself changes.
+T: J<sub>ij</sub> = ∂f<sub>i</sub>/∂x<sub>j</sub> and H<sub>ij</sub> = ∂<super>2</super>L/∂θ<sub>i</sub>∂θ<sub>j</sub>. Curvature explains why learning rates need tuning and motivates optimizers that precondition their updates.
+L: Analysis led to second-order and preconditioned optimizers such as Shampoo and Muon.
+
+@ Automatic differentiation | Linnainmaa, 1970 | M1
+P: Software that computes exact gradients of any program automatically, so nobody derives them by hand anymore.
+T: Reverse-mode autodiff records the computation during the forward pass and replays it backward, at roughly the cost of one extra forward pass. It powers PyTorch and JAX.
+L: Linnainmaa (1970) led to backprop (1986), then PyTorch's autograd.
+
+### Probability and statistics: how AI handles uncertainty
+
+@ Probability distribution | Pascal and Fermat, 1654 | M1
+P: A full list of possible outcomes and how likely each one is. A language model produces one of these over its whole vocabulary at every single step.
+T: A function assigning probabilities that sum (or integrate) to 1. An LLM models P(next token | all previous tokens) as a categorical distribution.
+L: Probability theory led to statistical learning, then next-token prediction.
+
+@ Conditional probability and Bayes' theorem | Bayes, 1763 | -
+P: The rule for updating a belief when new evidence arrives.
+T: P(A|B) = P(B|A)P(A) / P(B). It underlies naive Bayes classifiers, Bayesian inference and principled reasoning about uncertainty.
+L: Bayes (1763) led to naive Bayes spam filters and Bayesian deep learning.
+
+@ Gaussian (normal) distribution | Gauss, 1809 | M6
+P: The bell curve. Many natural quantities cluster around an average in this shape.
+T: N(μ, σ<super>2</super>). Used to initialize weights, to define the noise that diffusion models learn to remove, and as the latent prior in VAEs.
+L: Gauss (1809) led to weight initialization schemes and diffusion models.
+
+@ Expectation and variance | Probability theory | M4
+P: The average outcome, and how spread out the outcomes are around that average.
+T: E[X] = Σ x p(x) and Var[X] = E[(X − E[X])<super>2</super>]. Losses are expectations over data, and high gradient variance is exactly what makes reinforcement learning noisy.
+L: Probability theory led to SGD noise analysis and RL variance reduction (baselines, GRPO).
+
+@ Maximum likelihood estimation (MLE) | Fisher, 1912-1922 | M1
+P: Choose the model settings that make the data you actually observed as probable as possible.
+T: θ* = argmax Σ log p(x<sub>i</sub>|θ). Minimizing cross-entropy on next tokens is exactly maximum likelihood for a language model.
+L: Fisher led to logistic regression, then LLM pretraining.
+
+@ Sampling | Monte Carlo era, 1940s | -
+P: Drawing an outcome at random according to its probability. This is how a model actually picks each next word.
+T: Generation samples from the softmax distribution. Greedy, top-k, top-p and temperature reshape that distribution before the draw.
+L: Monte Carlo methods led to language model decoding strategies.
+
+@ Markov chain | Markov, 1906 | M4
+P: A process where what happens next depends only on where you are right now, not on the full history.
+T: P(x<sub>t+1</sub> | x<sub>t</sub>, …, x<sub>1</sub>) = P(x<sub>t+1</sub> | x<sub>t</sub>). The foundation of n-gram models, hidden Markov models, PageRank, and the Markov decision process used in reinforcement learning.
+L: Markov (1906) led to n-grams and HMMs, then to MDPs in RL.
+
+@ Monte Carlo methods | Ulam and von Neumann, 1940s | M4
+P: Estimate an answer by running many random trials and averaging the results.
+T: Expectations approximated by sample averages. Central to RL return estimates, to tree search in AlphaGo, and to metrics computed over sampled outputs.
+L: Monte Carlo methods led to MCTS, then AlphaGo, then pass@k.
+
+@ Bias-variance tradeoff | Classical statistics | M3
+P: A model too simple misses the pattern. A model too flexible memorizes noise instead.
+T: Expected error = bias<super>2</super> + variance + irreducible noise. This classical picture motivates regularization, though very large networks partly escape it through double descent.
+L: Classical statistics led to regularization, then double descent (2019).
+
+@ Overfitting and generalization | Statistics | M3
+P: Overfitting is memorizing the practice exam instead of learning the subject.
+T: Training loss keeps falling while validation loss rises. Detected with held-out data and fought with more data, regularization, early stopping and dropout.
+L: Statistics led to train, validation and test splits, then to LLM contamination concerns.
+
+@ Train, validation and test splits | Statistical practice | M3
+P: Learn on one pile of data, tune on a second, and grade yourself honestly on a third you never touched.
+T: A test score estimates real-world performance only if no information leaked from the test set into training or tuning. Leakage silently inflates scores.
+L: Statistical practice led to benchmark culture, then to data contamination problems.
+
+### Information theory: how AI measures surprise
+
+@ Entropy | Shannon, 1948 | M1
+P: How surprised you expect to be, on average. A fair coin has more entropy than a rigged one.
+T: H(p) = −Σ p(x) log p(x), measured in bits when the log is base 2. It is the minimum average code length needed to compress data drawn from p.
+L: Shannon (1948) led to compression, then to the language model loss.
+
+@ Cross-entropy loss | Information theory | M1
+P: Measures how surprised the model is by the correct answer. Lower means the model predicted it well.
+T: H(p,q) = −Σ p(x) log q(x). With a single correct target it reduces to −log q(correct token), the standard loss for classifiers and for LLM pretraining.
+L: Entropy led to logistic regression, then to every LLM's training objective.
+
+@ KL divergence | Kullback and Leibler, 1951 | M4
+P: How different one probability distribution is from another.
+T: D<sub>KL</sub>(p‖q) = Σ p(x) log(p(x)/q(x)), and it is not symmetric. RLHF and GRPO add a KL penalty so a tuned model cannot drift too far from its reference model.
+L: Kullback and Leibler (1951) led to VAEs, then to RLHF's KL penalty.
+
+@ Perplexity | Information theory | M1
+P: Roughly how many words the model is torn between at each step. Lower is better.
+T: PPL = exp(average cross-entropy per token). The classic language-modeling metric, though it does not directly measure usefulness.
+L: Information theory led to n-gram evaluation, then pretraining dashboards.
+
+@ Mutual information | Shannon | M6
+P: How much knowing one thing tells you about another.
+T: I(X;Y) = H(X) − H(X|Y). It underlies contrastive objectives such as InfoNCE, which trains CLIP.
+L: Shannon led to InfoNCE (2018), then CLIP.
+
+@ Bits per byte (BPB) | Compression theory | M1
+P: A way to score how well a model compresses text that does not depend on how the text was split into tokens.
+T: Cross-entropy normalized per byte of raw text instead of per token, so models with different tokenizers compare fairly. nanochat reports it.
+L: Compression theory led to tokenizer-independent pretraining evaluation.
+
+### Optimization: how AI improves step by step
+
+@ Loss function | Legendre and Gauss, least squares, 1805 | M1
+P: One number that scores how wrong the model currently is. Training means pushing it down.
+T: A differentiable objective L(θ) such as cross-entropy or mean squared error. The choice of loss defines what the model actually learns to do.
+L: Least squares led to every modern training objective.
+
+@ Gradient descent | Cauchy, 1847 | M1
+P: Take small steps downhill on the loss, adjusting every weight a little each time.
+T: θ ← θ − η∇L(θ), where η is the learning rate.
+L: Cauchy (1847) led to SGD, then Adam and Muon.
+
+@ Stochastic gradient descent and mini-batches | Robbins and Monro, 1951 | M1
+P: Estimate the downhill direction from a small random handful of examples instead of the entire dataset, trading precision for speed.
+T: The mini-batch gradient is an unbiased but noisy estimate of the full gradient. The noise even helps training escape poor regions.
+L: Robbins and Monro (1951) led to all deep learning training.
+
+@ Learning rate and schedules | SGD practice | M3
+P: How big each training step is. Too big and training explodes. Too small and it crawls.
+T: Linear warmup followed by cosine decay is standard for transformers. The learning rate is usually the single most important setting to get right.
+L: SGD led to warmup for transformers (2017), then cosine schedules.
+
+@ Momentum | Polyak, 1964 | M1
+P: Keep part of the previous step's direction, like a ball rolling downhill, so updates stop zigzagging.
+T: v ← βv + ∇L, then θ ← θ − ηv. It speeds training through long narrow valleys in the loss landscape.
+L: Polyak (1964) led to Nesterov (1983), then Adam.
+
+@ Adam and AdamW | Kingma and Ba, 2014; Loshchilov and Hutter, 2017 | M3
+P: An optimizer that gives every weight its own adaptive step size. The default choice for training transformers.
+T: Keeps running averages of the gradient and of the squared gradient, and divides the first by the square root of the second. AdamW separates weight decay from that adaptive update.
+L: Momentum plus RMSProp led to Adam (2014), then AdamW (2017).
+
+@ Muon optimizer | 2024 | M1
+P: A newer optimizer that updates whole weight matrices in a more balanced way, used in fast training recipes.
+T: Orthogonalizes each matrix-shaped update with Newton-Schulz iterations before applying it. nanochat uses Muon for matrix weights and AdamW for embeddings and scalars.
+L: Preconditioned optimizers like Shampoo led to Muon (2024), then nanochat's recipe.
+
+@ Regularization and weight decay | Tikhonov, 1943 | M3
+P: Penalties that stop a model from leaning too hard on any single weight, which reduces memorization.
+T: L2 regularization adds λ‖θ‖<super>2</super> to the loss. L1 adds λ‖θ‖<sub>1</sub> and pushes weights to exactly zero.
+L: Tikhonov (1943) led to ridge and lasso regression, then AdamW's weight decay.
+
+@ Convex vs non-convex optimization | Classical optimization | -
+P: A convex problem is a single bowl with one bottom. Neural networks are rugged landscapes with countless valleys, and training works anyway.
+T: Convex losses guarantee a global minimum. Deep networks are non-convex, but heavy overparameterization makes most minima that training reaches good enough.
+L: Convex optimization (SVMs) led to modern deep learning theory.
+
+@ Gradient clipping | RNN training, 1990s-2010s | M1
+P: Cap the size of a training step so one bad batch cannot blow the whole model up.
+T: Rescale the gradient whenever its norm exceeds a threshold. Standard practice for RNNs and for large transformer runs.
+L: Exploding gradients in RNNs led to standard LLM training practice.
+
+@ Lagrange multipliers and constraints | Lagrange, 1788 | -
+P: A way to optimize something while obeying a hard limit.
+T: Converts a constrained problem into an unconstrained one. Central to SVM theory and to RL formulations that keep a new policy close to a reference.
+L: Lagrange (1788) led to the SVM dual, then KL-constrained RL such as TRPO.
+
+### Neural network building blocks
+
+@ Activation functions: sigmoid, tanh, ReLU, GELU, SwiGLU | 1980s to 2020 | M2
+P: Small bends applied after each layer. Without them, a deep network collapses into one straight-line function no matter how many layers it has.
+T: Sigmoid σ(x) = 1/(1 + e<super>−x</super>). ReLU = max(0, x). GELU and SwiGLU are smooth variants used in modern transformers.
+L: The perceptron's step function led to sigmoid (1980s), ReLU (2010), then SwiGLU (2020).
+
+@ Softmax | Boltzmann distribution, statistical physics | M2
+P: Turns a list of raw scores into probabilities that add up to one.
+T: softmax(z)<sub>i</sub> = exp(z<sub>i</sub>) / Σ<sub>j</sub> exp(z<sub>j</sub>). Used for every output-token distribution and inside every attention layer.
+L: Statistical physics led to classifiers, then to attention.
+
+@ Logits | Logistic regression | M2
+P: The raw scores a model produces before they become probabilities.
+T: Unnormalized log-probabilities. The logit lens technique reads them out of middle layers to see what the model is leaning toward partway through.
+L: Logistic regression led to LLM output heads, then the logit lens (2020).
+
+@ Temperature | Boltzmann distribution | -
+P: A dial on how adventurous the model's word choices are at generation time.
+T: Logits are divided by T before softmax. T below 1 sharpens the distribution and T above 1 flattens it. It changes sampling only and never touches the model's weights, which is why this program's experiments do not use it.
+L: Statistical physics led to knowledge distillation (2015) and decoding controls.
+
+@ Normalization layers: BatchNorm, LayerNorm, RMSNorm | 2015-2019 | M1
+P: Re-center and re-scale signals so they stay in a healthy range as they flow through many layers.
+T: LayerNorm computes (x − μ)/σ per example, then applies a learned scale and shift. RMSNorm skips the mean, is cheaper, and is now standard in LLMs.
+L: BatchNorm (2015) led to LayerNorm (2016), then RMSNorm (2019).
+
+@ Residual connection | He et al., 2015 | M2
+P: A shortcut that adds a layer's input back to its output, so information and learning signals can skip past layers.
+T: y = x + F(x). It makes very deep networks trainable and creates the "residual stream" that interpretability researchers read features from.
+L: ResNet (2015) led to every transformer, then to residual stream analysis.
+
+@ Embeddings | Distributional semantics, 1950s | M2
+P: Turning words or items into lists of numbers, arranged so that similar things sit close together.
+T: A learned lookup table from token IDs to dense vectors. Geometry in this space encodes meaning and relationships.
+L: Distributional semantics led to word2vec (2013), then transformer token embeddings.
